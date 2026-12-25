@@ -1,0 +1,17 @@
+# Kuşatma Atölyesi (Siege Workshop) Talimatları
+
+## 🏰 Genel Bakış
+Kuşatma Atölyesi, düşmanın tahkim edilmiş şehir surlarını, kalelerini ve savunma kulelerini yıkmak için kullanılan ağır kuşatma makinelerinin üretildiği ileri düzey askeri yapıdır. Oyunun orta ve ileri aşamalarındaki kuşatma savaşlarının seyrini doğrudan belirler.
+
+## ⚙️ Temel Özellikler ve Üretim Kapasitesi
+- **Kuşatma Makinesi Üretimi:** `siege.md` kapsamında detaylandırılan Koçbaşları (Battering Rams), Mancınıklar (Catapults), Katapultlar ve Topçu Birliklerinin (Cannons/Artillery) üretim merkezidir.
+- **Yüksek Yapı Hasarı (Building Damage):** Binalara ve surlara karşı devasa alan etkisi (AoE) ve yıkıcı hasar bonusu sağlar.
+- **Düşük Hareket / Yüksek Maliyet:** Kuşatma makineleri yavaş hareket eder ve korunmaları için piyade/süvari desteğine ihtiyaç duyar.
+
+## ⏳ Çağlara Göre Gelişim ve Maliyet
+- **Bronz / Orta Çağ:** Koçbaşı ve Taş Mancınığı (Surları kırmak ve toplu piyadeleri dağıtmak için).
+- **Endüstri Çağı:** Toplar ve Havvanlar (Uzun menzilli ağır bombardıman).
+- **Gelecek Çağı:** Plazma Kuşatma Topları / Lazer Bataryaları.
+- **İnşaat Maliyeti:** 350 Odun, 200 Taş, 150 Altın
+- **İnşaat Süresi:** 45 saniye
+- **Sağlık (HP):** 2000

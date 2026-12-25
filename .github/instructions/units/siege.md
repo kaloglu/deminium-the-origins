@@ -1,0 +1,17 @@
+# Kuşatma Birimleri (Siege) Talimatları
+
+## 🏰 Genel Bakış
+Kuşatma birimleri (`SiegeUnit`), savunma yapılarını, surları ve kaleleri yok etmek üzere tasarlanmış, özel amaçlı ağır muharebe araçlarıdır.
+
+## ⚔️ Çağlara Göre Özellikler ve Savaş Rolleri
+1. **Bronz / Orta Çağ - Koçbaşı ve Mancınık (Battering Ram & Catapult):**
+   - *Koçbaşı:* Ahşap kapıları ve duvarları doğrudan darbeyle yıkar; içindeki piyadeleri koruyabilir.
+   - *Mancınık:* Uzaktan devasa kayalar fırlatark toplu piyade gruplarını ve sur üstü okçularını ezer.
+2. **Endüstri Çağı - Topçu Birliği ve Havvan (Cannon & Mortar):**
+   - *Özellikler:* Barut ve top mermisi kullanarak çok uzun mesafelerden yıkıcı patlayıcı hasar verir.
+3. **Gelecek Çağı - Plazma Kuşatma Bataryası (Plasma Siege Battery):**
+   - *Özellikler:* Enerji tabanlı tahrip gücü, binalara karşı kritik hasar çarpanı.
+
+## 🛡️ Taktiksel Zayıflıklar ve Avantajlar
+- **Avantaj:** Surlar ve binalar üzerinde mutlak yıkıcı güç; tek vuruşta tahkimatları düşürme kapasitesi.
+- **Dezavantaj:** Aşırı yavaş hareket hızı, korumasız kaldıklarında süvari ve piyadeler tarafından kolayca imha edilebilirler.
