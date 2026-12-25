@@ -1,5 +1,6 @@
 package com.kaloglu.dominium.origins.map
 
+import android.graphics.Paint
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -17,267 +18,319 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.tooling.preview.Devices
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.kaloglu.dominium.origins.game.BuildingType
+import com.kaloglu.dominium.origins.game.GameState
 import com.kaloglu.dominium.origins.ui.theme.DominiumTheOriginsTheme
 
 @Composable
 fun MapView(
     mapGrid: MapGrid,
+    gameState: GameState? = null,
     onTileClick: (MapTile) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    var scale by remember { mutableStateOf(1f) }
+    var scale by remember { mutableStateOf(1.2f) }
     var offsetX by remember { mutableStateOf(0f) }
     var offsetY by remember { mutableStateOf(0f) }
+    var canvasWidth by remember { mutableStateOf(0f) }
+    var canvasHeight by remember { mutableStateOf(0f) }
+    var hasInitializedCenter by remember { mutableStateOf(false) }
 
-    val tileSize = 36f // Base tile size in dp/pixels for canvas drawing
+    val tileSize = 42f // Enhanced base tile size for crisp RTS tactical feel
 
-    Card(
+    Box(
         modifier = modifier
-            .fillMaxWidth()
-            .height(380.dp),
-        shape = RoundedCornerShape(24.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
-        elevation = CardDefaults.cardElevation(defaultElevation = 6.dp)
+            .fillMaxSize()
+            .background(Color(0xFF0F172A)) // True full-screen tactical dark background
+            .pointerInput(Unit) {
+                detectTransformGestures { _, pan, zoom, _ ->
+                    scale = (scale * zoom).coerceIn(0.5f, 4.0f)
+                    offsetX += pan.x
+                    offsetY += pan.y
+                }
+            }
+            .pointerInput(mapGrid) {
+                detectTapGestures { tapOffset ->
+                    val totalMapWidth = mapGrid.width * tileSize * scale
+                    val totalMapHeight = mapGrid.height * tileSize * scale
+
+                    val minOffsetX = -totalMapWidth + size.width * 0.2f
+                    val maxOffsetX = size.width * 0.8f
+                    val minOffsetY = -totalMapHeight + size.height * 0.2f
+                    val maxOffsetY = size.height * 0.8f
+
+                    val clampedOffsetX = offsetX.coerceIn(minOffsetX, maxOffsetX)
+                    val clampedOffsetY = offsetY.coerceIn(minOffsetY, maxOffsetY)
+
+                    val localX = (tapOffset.x - clampedOffsetX) / (tileSize * scale)
+                    val localY = (tapOffset.y - clampedOffsetY) / (tileSize * scale)
+
+                    val tileX = localX.toInt()
+                    val tileY = localY.toInt()
+
+                    val clickedTile = mapGrid.getTile(tileX, tileY)
+                    if (clickedTile != null && clickedTile.isExplored) {
+                        onTileClick(clickedTile)
+                    }
+                }
+            }
     ) {
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .clip(RoundedCornerShape(24.dp))
-                .background(Color(0xFF1E293B)) // Rich dark RTS tactical map background
-                .pointerInput(Unit) {
-                    detectTransformGestures { _, pan, zoom, _ ->
-                        scale = (scale * zoom).coerceIn(0.6f, 3.5f)
-                        offsetX += pan.x
-                        offsetY += pan.y
-                    }
+        Canvas(modifier = Modifier.fillMaxSize()) {
+            canvasWidth = size.width
+            canvasHeight = size.height
+
+            val totalMapWidth = mapGrid.width * tileSize * scale
+            val totalMapHeight = mapGrid.height * tileSize * scale
+
+            if (!hasInitializedCenter && canvasWidth > 0f && canvasHeight > 0f) {
+                offsetX = (canvasWidth / 2f) - (14.5f * tileSize * scale)
+                offsetY = (canvasHeight / 2f) - (14.5f * tileSize * scale)
+                hasInitializedCenter = true
+            }
+
+            val minOffsetX = -totalMapWidth + canvasWidth * 0.2f
+            val maxOffsetX = canvasWidth * 0.8f
+            val minOffsetY = -totalMapHeight + canvasHeight * 0.2f
+            val maxOffsetY = canvasHeight * 0.8f
+
+            val clampedOffsetX = offsetX.coerceIn(minOffsetX, maxOffsetX)
+            val clampedOffsetY = offsetY.coerceIn(minOffsetY, maxOffsetY)
+
+            drawRect(
+                color = Color(0xFF090D16),
+                size = size
+            )
+
+            val textPaint = Paint().apply {
+                textSize = tileSize * scale * 0.45f
+                textAlign = Paint.Align.CENTER
+                isAntiAlias = true
+            }
+
+            for (tile in mapGrid.tiles) {
+                val xPos = clampedOffsetX + tile.x * tileSize * scale
+                val yPos = clampedOffsetY + tile.y * tileSize * scale
+
+                if (xPos + tileSize * scale < 0 || xPos > canvasWidth ||
+                    yPos + tileSize * scale < 0 || yPos > canvasHeight
+                ) {
+                    continue
                 }
-                .pointerInput(mapGrid) {
-                    detectTapGestures { tapOffset ->
-                        val totalMapWidth = mapGrid.width * tileSize * scale
-                        val totalMapHeight = mapGrid.height * tileSize * scale
-                        val minOffsetX = size.width - totalMapWidth
-                        val minOffsetY = size.height - totalMapHeight
 
-                        val clampedOffsetX = if (minOffsetX < 0) offsetX.coerceIn(minOffsetX, 0f) else (size.width - totalMapWidth) / 2f
-                        val clampedOffsetY = if (minOffsetY < 0) offsetY.coerceIn(minOffsetY, 0f) else (size.height - totalMapHeight) / 2f
-
-                        val localX = (tapOffset.x - clampedOffsetX) / (tileSize * scale)
-                        val localY = (tapOffset.y - clampedOffsetY) / (tileSize * scale)
-
-                        val tileX = localX.toInt()
-                        val tileY = localY.toInt()
-
-                        val clickedTile = mapGrid.getTile(tileX, tileY)
-                        if (clickedTile != null && clickedTile.isExplored) {
-                            onTileClick(clickedTile)
-                        }
-                    }
-                }
-        ) {
-            Canvas(modifier = Modifier.fillMaxSize()) {
-                val canvasWidth = size.width
-                val canvasHeight = size.height
-
-                val totalMapWidth = mapGrid.width * tileSize * scale
-                val totalMapHeight = mapGrid.height * tileSize * scale
-
-                val minOffsetX = canvasWidth - totalMapWidth
-                val minOffsetY = canvasHeight - totalMapHeight
-
-                val clampedOffsetX = if (minOffsetX < 0) offsetX.coerceIn(minOffsetX, 0f) else (canvasWidth - totalMapWidth) / 2f
-                val clampedOffsetY = if (minOffsetY < 0) offsetY.coerceIn(minOffsetY, 0f) else (canvasHeight - totalMapHeight) / 2f
-
-                drawRect(
-                    color = Color(0xFF0F172A),
-                    size = size
-                )
-
-                for (tile in mapGrid.tiles) {
-                    val xPos = clampedOffsetX + tile.x * tileSize * scale
-                    val yPos = clampedOffsetY + tile.y * tileSize * scale
-
-                    if (xPos + tileSize * scale < 0 || xPos > canvasWidth ||
-                        yPos + tileSize * scale < 0 || yPos > canvasHeight
-                    ) {
-                        continue
-                    }
-
-                    if (!tile.isExplored) {
-                        // Unexplored: Pitch black
-                        drawRect(
-                            color = Color(0xFF020617),
-                            topLeft = Offset(xPos, yPos),
-                            size = Size(tileSize * scale, tileSize * scale)
-                        )
-                        continue
-                    }
-
-                    val tileColor = when (tile.terrain) {
-                        TerrainType.GRASS -> Color(0xFF4ADE80)
-                        TerrainType.FOREST -> Color(0xFF15803D)
-                        TerrainType.STONE_MINE -> Color(0xFF64748B)
-                        TerrainType.GOLD_MINE -> Color(0xFFFBBF24)
-                    }
-
+                if (!tile.isExplored) {
+                    // Unexplored: Pitch black Fog of War
                     drawRect(
-                        color = tileColor,
+                        color = Color(0xFF020617),
                         topLeft = Offset(xPos, yPos),
                         size = Size(tileSize * scale, tileSize * scale)
                     )
+                    continue
+                }
 
-                    // Fog of War overlay for explored but out-of-sight tiles
-                    if (!tile.isVisible) {
-                        drawRect(
-                            color = Color(0x990F172A), // Dark fog overlay
-                            topLeft = Offset(xPos, yPos),
-                            size = Size(tileSize * scale, tileSize * scale)
+                val tileColor = when (tile.terrain) {
+                    TerrainType.GRASS -> Color(0xFF22C55E)
+                    TerrainType.FOREST -> Color(0xFF166534)
+                    TerrainType.STONE_MINE -> Color(0xFF64748B)
+                    TerrainType.GOLD_MINE -> Color(0xFFEAB308)
+                }
+
+                drawRect(
+                    color = tileColor,
+                    topLeft = Offset(xPos, yPos),
+                    size = Size(tileSize * scale, tileSize * scale)
+                )
+
+                // Fog of War overlay for explored but out-of-sight tiles
+                if (!tile.isVisible) {
+                    drawRect(
+                        color = Color(0xB5020617), // Deep fog overlay
+                        topLeft = Offset(xPos, yPos),
+                        size = Size(tileSize * scale, tileSize * scale)
+                    )
+                }
+
+                // Grid cell border
+                drawRect(
+                    color = Color(0x33000000),
+                    topLeft = Offset(xPos, yPos),
+                    size = Size(tileSize * scale, tileSize * scale),
+                    style = Stroke(width = 1f)
+                )
+
+                // Draw features / terrain symbols if visible
+                if (scale > 0.7f && tile.isVisible) {
+                    val symbol = when (tile.terrain) {
+                        TerrainType.FOREST -> "🌲"
+                        TerrainType.STONE_MINE -> "🪨"
+                        TerrainType.GOLD_MINE -> "🪙"
+                        TerrainType.GRASS -> ""
+                    }
+                    if (symbol.isNotEmpty()) {
+                        drawContext.canvas.nativeCanvas.drawText(
+                            symbol,
+                            xPos + (tileSize * scale) / 2f,
+                            yPos + (tileSize * scale) * 0.65f,
+                            textPaint
                         )
                     }
+                }
 
-                    drawRect(
-                        color = Color(0x22000000),
-                        topLeft = Offset(xPos, yPos),
-                        size = Size(tileSize * scale, tileSize * scale),
-                        style = Stroke(width = 1f)
-                    )
-
-                    // Draw features only if visible
-                    if (scale > 0.8f && tile.isVisible) {
-                        when (tile.terrain) {
-                            TerrainType.FOREST -> {
-                                drawCircle(
-                                    color = Color(0xFF166534),
-                                    radius = (tileSize * scale) * 0.3f,
-                                    center = Offset(xPos + (tileSize * scale) / 2f, yPos + (tileSize * scale) / 2f)
-                                )
-                            }
-                            TerrainType.STONE_MINE -> {
-                                drawRect(
-                                    color = Color(0xFF475569),
-                                    topLeft = Offset(xPos + (tileSize * scale) * 0.2f, yPos + (tileSize * scale) * 0.2f),
-                                    size = Size((tileSize * scale) * 0.6f, (tileSize * scale) * 0.6f)
-                                )
-                            }
-                            TerrainType.GOLD_MINE -> {
-                                drawCircle(
-                                    color = Color(0xFFD97706),
-                                    radius = (tileSize * scale) * 0.28f,
-                                    center = Offset(xPos + (tileSize * scale) / 2f, yPos + (tileSize * scale) / 2f)
-                                )
-                            }
-                            TerrainType.GRASS -> {}
+                // Draw Buildings with distinct icons and color codes
+                tile.building?.let { building ->
+                    if (tile.isVisible || tile.isExplored) {
+                        val buildingSymbol = when (building) {
+                            BuildingType.TOWN_CENTER -> "🏰"
+                            BuildingType.WOODCUTTER_CAMP -> "🪵"
+                            BuildingType.MINE -> "⛏️"
+                            BuildingType.BARRACKS -> "⚔️"
+                            BuildingType.FARM -> "🌾"
+                            BuildingType.HOUSE -> "🏠"
+                            BuildingType.BLACKSMITH -> "⚒️"
                         }
-                    }
+                        val baseColor = if (tile.isAI) Color(0xFFEF4444) else Color(0xFF3B82F6)
 
-                    tile.building?.let { building ->
-                        val bColor = if (tile.isAI) {
-                            Color(0xFFEF4444) // Red for enemy AI base
-                        } else {
-                            when (building) {
-                                BuildingType.TOWN_CENTER -> Color(0xFF3B82F6)
-                                BuildingType.WOODCUTTER_CAMP -> Color(0xFF9A3412)
-                                BuildingType.MINE -> Color(0xFF475569)
-                                BuildingType.BARRACKS -> Color(0xFFDC2626)
-                                BuildingType.FARM -> Color(0xFF84CC16)
-                                BuildingType.HOUSE -> Color(0xFF9333EA)
-                                BuildingType.BLACKSMITH -> Color(0xFFEA580C)
-                            }
-                        }
                         drawCircle(
-                            color = bColor,
-                            radius = (tileSize * scale) * 0.35f,
+                            color = baseColor.copy(alpha = 0.85f),
+                            radius = (tileSize * scale) * 0.4f,
                             center = Offset(xPos + (tileSize * scale) / 2f, yPos + (tileSize * scale) / 2f)
                         )
-                    }
 
-                    if (tile.isSelected) {
-                        drawRect(
-                            color = Color(0xFFFACC15),
-                            topLeft = Offset(xPos, yPos),
-                            size = Size(tileSize * scale, tileSize * scale),
-                            style = Stroke(width = 3f)
+                        drawContext.canvas.nativeCanvas.drawText(
+                            buildingSymbol,
+                            xPos + (tileSize * scale) / 2f,
+                            yPos + (tileSize * scale) * 0.68f,
+                            textPaint
                         )
                     }
                 }
+
+                // Draw Units (Workers 🧑‍🌾, Player Soldiers ⚔️, AI Attackers 🛡️) at their exact coordinates (x, y)
+                if (tile.isVisible) {
+                    if (tile.workersCount > 0) {
+                        drawContext.canvas.nativeCanvas.drawText(
+                            "🧑‍🌾${if (tile.workersCount > 1) tile.workersCount else ""}",
+                            xPos + (tileSize * scale) * 0.25f,
+                            yPos + (tileSize * scale) * 0.35f,
+                            textPaint.apply { textSize = tileSize * scale * 0.35f }
+                        )
+                    }
+                    if (tile.soldiersCount > 0) {
+                        drawContext.canvas.nativeCanvas.drawText(
+                            "⚔️${if (tile.soldiersCount > 1) tile.soldiersCount else ""}",
+                            xPos + (tileSize * scale) * 0.75f,
+                            yPos + (tileSize * scale) * 0.35f,
+                            textPaint.apply { textSize = tileSize * scale * 0.35f }
+                        )
+                    }
+                    if (tile.aiUnitsCount > 0) {
+                        drawContext.canvas.nativeCanvas.drawText(
+                            "🛡️${if (tile.aiUnitsCount > 1) tile.aiUnitsCount else ""}",
+                            xPos + (tileSize * scale) * 0.5f,
+                            yPos + (tileSize * scale) * 0.35f,
+                            textPaint.apply { textSize = tileSize * scale * 0.35f }
+                        )
+                    }
+                }
+
+                // Combat / Battle Clash effect on specific conflict tiles only (tile.hasBattle)
+                if (tile.hasBattle) {
+                    drawRect(
+                        color = Color(0xFFFF0000).copy(alpha = 0.6f),
+                        topLeft = Offset(xPos, yPos),
+                        size = Size(tileSize * scale, tileSize * scale),
+                        style = Stroke(width = 3f)
+                    )
+                    drawContext.canvas.nativeCanvas.drawText(
+                        "💥⚔️",
+                        xPos + (tileSize * scale) / 2f,
+                        yPos + (tileSize * scale) * 0.35f,
+                        textPaint.apply { textSize = tileSize * scale * 0.45f }
+                    )
+                }
+
+                // Tile Selection Highlight
+                if (tile.isSelected) {
+                    drawRect(
+                        color = Color(0xFFFACC15),
+                        topLeft = Offset(xPos, yPos),
+                        size = Size(tileSize * scale, tileSize * scale),
+                        style = Stroke(width = 3.5f)
+                    )
+                }
             }
+        }
 
-            // Minimap (Top-Right Floating Overlay)
-            MinimapView(
-                mapGrid = mapGrid,
-                modifier = Modifier
-                    .align(Alignment.TopEnd)
-                    .padding(12.dp)
-            )
+        // Minimap (Top-Right Floating Overlay)
+        MinimapView(
+            mapGrid = mapGrid,
+            modifier = Modifier
+                .align(Alignment.TopEnd)
+                .padding(top = 16.dp, end = 16.dp),
+            onMinimapClick = { tileX, tileY ->
+                if (canvasWidth > 0f && canvasHeight > 0f) {
+                    offsetX = (canvasWidth / 2f) - ((tileX + 0.5f) * tileSize * scale)
+                    offsetY = (canvasHeight / 2f) - ((tileY + 0.5f) * tileSize * scale)
+                }
+            }
+        )
 
-            // Floating Controls for Zoom / Reset (Clash Royale Style Overlay)
-            Row(
-                modifier = Modifier
-                    .align(Alignment.BottomEnd)
-                    .padding(12.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                SmallFloatingActionButton(
-                    onClick = {
-                        scale = (scale * 1.25f).coerceAtMost(3.5f)
-                    },
-                    containerColor = MaterialTheme.colorScheme.primaryContainer,
-                    contentColor = MaterialTheme.colorScheme.onPrimaryContainer
-                ) {
-                    Icon(imageVector = Icons.Rounded.ZoomIn, contentDescription = "Zoom In")
-                }
-                SmallFloatingActionButton(
-                    onClick = {
-                        scale = (scale / 1.25f).coerceIn(0.6f, 3.5f)
-                    },
-                    containerColor = MaterialTheme.colorScheme.primaryContainer,
-                    contentColor = MaterialTheme.colorScheme.onPrimaryContainer
-                ) {
-                    Icon(imageVector = Icons.Rounded.ZoomOut, contentDescription = "Zoom Out")
-                }
-                SmallFloatingActionButton(
-                    onClick = {
-                        scale = 1f
+        // Floating Controls for Zoom / Reset / Home
+        Row(
+            modifier = Modifier
+                .align(Alignment.BottomEnd)
+                .padding(bottom = 110.dp, end = 16.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            SmallFloatingActionButton(
+                onClick = {
+                    scale = 1.2f
+                    if (canvasWidth > 0f && canvasHeight > 0f) {
+                        offsetX = (canvasWidth / 2f) - (14.5f * tileSize * scale)
+                        offsetY = (canvasHeight / 2f) - (14.5f * tileSize * scale)
+                    } else {
                         offsetX = 0f
                         offsetY = 0f
-                    },
-                    containerColor = MaterialTheme.colorScheme.secondaryContainer,
-                    contentColor = MaterialTheme.colorScheme.onSecondaryContainer
-                ) {
-                    Icon(imageVector = Icons.Rounded.Refresh, contentDescription = "Reset View")
-                }
-            }
-
-            // Legend / Title Overlay
-            Surface(
-                modifier = Modifier
-                    .align(Alignment.TopStart)
-                    .padding(12.dp),
-                shape = RoundedCornerShape(12.dp),
-                color = MaterialTheme.colorScheme.surface.copy(alpha = 0.85f),
-                tonalElevation = 4.dp
+                    }
+                },
+                containerColor = MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.9f),
+                contentColor = MaterialTheme.colorScheme.onTertiaryContainer
             ) {
-                Row(
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    Icon(
-                        imageVector = Icons.Rounded.Map,
-                        contentDescription = null,
-                        modifier = Modifier.size(18.dp),
-                        tint = MaterialTheme.colorScheme.primary
-                    )
-                    Text(
-                        text = "30x30 Tactical Grid (1v1 AI)",
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
-                }
+                Icon(imageVector = Icons.Rounded.Home, contentDescription = "Üsse Git")
+            }
+            SmallFloatingActionButton(
+                onClick = { scale = (scale * 1.25f).coerceAtMost(4.0f) },
+                containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.9f),
+                contentColor = MaterialTheme.colorScheme.onPrimaryContainer
+            ) {
+                Icon(imageVector = Icons.Rounded.ZoomIn, contentDescription = "Zoom In")
+            }
+            SmallFloatingActionButton(
+                onClick = { scale = (scale / 1.25f).coerceIn(0.5f, 4.0f) },
+                containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.9f),
+                contentColor = MaterialTheme.colorScheme.onPrimaryContainer
+            ) {
+                Icon(imageVector = Icons.Rounded.ZoomOut, contentDescription = "Zoom Out")
+            }
+            SmallFloatingActionButton(
+                onClick = {
+                    scale = 1.2f
+                    if (canvasWidth > 0f && canvasHeight > 0f) {
+                        offsetX = (canvasWidth / 2f) - (14.5f * tileSize * scale)
+                        offsetY = (canvasHeight / 2f) - (14.5f * tileSize * scale)
+                    } else {
+                        offsetX = 0f
+                        offsetY = 0f
+                    }
+                },
+                containerColor = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.9f),
+                contentColor = MaterialTheme.colorScheme.onSecondaryContainer
+            ) {
+                Icon(imageVector = Icons.Rounded.Refresh, contentDescription = "Reset View")
             }
         }
     }
@@ -289,7 +342,8 @@ fun MapViewPreview() {
     DominiumTheOriginsTheme {
         MapView(
             mapGrid = MapGrid(),
-            onTileClick = {}
+            onTileClick = {},
+            modifier = Modifier.size(400.dp, 600.dp)
         )
     }
 }

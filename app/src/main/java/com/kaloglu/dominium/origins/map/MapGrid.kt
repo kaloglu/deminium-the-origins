@@ -34,6 +34,77 @@ data class MapGrid(
         return copy(tiles = newTiles).updateVisibility()
     }
 
+    fun copyWithUnitMoved(fromX: Int, fromY: Int, toX: Int, toY: Int): MapGrid {
+        val sourceTile = getTile(fromX, fromY) ?: return this
+        val targetTile = getTile(toX, toY) ?: return this
+
+        val movingWorkers = sourceTile.workersCount
+        val movingSoldiers = sourceTile.soldiersCount
+
+        val newTiles = tiles.map { tile ->
+            when {
+                tile.x == fromX && tile.y == fromY -> tile.copy(
+                    workersCount = 0,
+                    soldiersCount = 0,
+                    isSelected = false
+                )
+                tile.x == toX && tile.y == toY -> {
+                    val newWorkers = tile.workersCount + movingWorkers
+                    val newSoldiers = tile.soldiersCount + movingSoldiers
+                    val hasConflict = (newSoldiers > 0 || newWorkers > 0) && tile.aiUnitsCount > 0
+                    tile.copy(
+                        workersCount = newWorkers,
+                        soldiersCount = newSoldiers,
+                        hasBattle = hasConflict || tile.hasBattle,
+                        isSelected = false
+                    )
+                }
+                else -> tile.copy(isSelected = false)
+            }
+        }
+        return copy(tiles = newTiles)
+    }
+
+    fun copyWithWorkerAdded(x: Int, y: Int, count: Int = 1): MapGrid {
+        val newTiles = tiles.map { tile ->
+            if (tile.x == x && tile.y == y) {
+                tile.copy(workersCount = tile.workersCount + count)
+            } else {
+                tile.copy()
+            }
+        }
+        return copy(tiles = newTiles)
+    }
+
+    fun copyWithSoldierAdded(x: Int, y: Int, count: Int = 1): MapGrid {
+        val newTiles = tiles.map { tile ->
+            if (tile.x == x && tile.y == y) {
+                tile.copy(soldiersCount = tile.soldiersCount + count)
+            } else {
+                tile.copy()
+            }
+        }
+        return copy(tiles = newTiles)
+    }
+
+    fun updateAIUnitsMarch(aiTotalUnits: Int, isAttacking: Boolean): MapGrid {
+        // AI units march southward from North base (y = 2) towards player base (y = 14)
+        val marchProgress = if (isAttacking) 12 else 3
+        val aiY = (2 + (marchProgress)).coerceAtMost(14)
+        val aiX = 14
+
+        val newTiles = tiles.map { tile ->
+            val isAiPos = (tile.x == aiX && tile.y == aiY)
+            val aiCount = if (isAiPos) aiTotalUnits.coerceAtLeast(1) else 0
+            val hasConflict = aiCount > 0 && (tile.soldiersCount > 0 || tile.workersCount > 0 || (tile.building != null && !tile.isAI))
+            tile.copy(
+                aiUnitsCount = aiCount,
+                hasBattle = hasConflict
+            )
+        }
+        return copy(tiles = newTiles)
+    }
+
     fun updateVisibility(): MapGrid {
         val visibleCoords = mutableSetOf<Pair<Int, Int>>()
         val sightRadius = 5
@@ -105,7 +176,20 @@ data class MapGrid(
                         else -> null
                     }
                     val isAI = (x == 14 && y == 2) || (x == 14 && y == 4)
-                    list.add(MapTile(x = x, y = y, terrain = terrain, building = building, isAI = isAI))
+                    val workersCount = if (x == 14 && y == 14) 5 else 0 // Initial 5 workers at Town Center
+                    val aiUnitsCount = if (x == 14 && y == 3) 1 else 0 // Initial AI scout unit at north base
+
+                    list.add(
+                        MapTile(
+                            x = x,
+                            y = y,
+                            terrain = terrain,
+                            building = building,
+                            workersCount = workersCount,
+                            aiUnitsCount = aiUnitsCount,
+                            isAI = isAI
+                        )
+                    )
                 }
             }
             // Initial visibility computation

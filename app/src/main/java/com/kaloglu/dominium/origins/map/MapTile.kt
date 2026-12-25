@@ -13,6 +13,10 @@ data class MapTile(
         TerrainType.GRASS -> 0.0
     },
     var building: BuildingType? = null,
+    var workersCount: Int = 0,
+    var soldiersCount: Int = 0,
+    var aiUnitsCount: Int = 0,
+    var hasBattle: Boolean = false,
     var isSelected: Boolean = false,
     val isExplored: Boolean = false,
     val isVisible: Boolean = false,

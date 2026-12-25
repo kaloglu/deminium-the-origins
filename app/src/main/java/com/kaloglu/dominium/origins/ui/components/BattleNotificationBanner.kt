@@ -19,11 +19,11 @@ fun BattleNotificationBanner(
     state: GameState,
     modifier: Modifier = Modifier
 ) {
-    val containerColor = if (state.isUnderAttack) {
+    val containerColor = (if (state.isUnderAttack) {
         MaterialTheme.colorScheme.errorContainer
     } else {
         MaterialTheme.colorScheme.surfaceVariant
-    }
+    }).copy(alpha = 0.9f)
     val contentColor = if (state.isUnderAttack) {
         MaterialTheme.colorScheme.onErrorContainer
     } else {
@@ -34,7 +34,7 @@ fun BattleNotificationBanner(
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(containerColor = containerColor),
-        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
+        elevation = CardDefaults.cardElevation(defaultElevation = 6.dp)
     ) {
         Row(
             modifier = Modifier

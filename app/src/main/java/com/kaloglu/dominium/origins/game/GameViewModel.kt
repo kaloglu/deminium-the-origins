@@ -19,6 +19,7 @@ class GameViewModel : ViewModel() {
 
     private var gameLoopJob: Job? = null
     private val aiController = AIController()
+    private var selectedTileCoords: Pair<Int, Int>? = null
 
     init {
         startGameLoop()
@@ -41,21 +42,61 @@ class GameViewModel : ViewModel() {
             val newWood = aiUpdatedState.wood + aiUpdatedState.woodPerSecond
             val newStone = aiUpdatedState.stone + aiUpdatedState.stonePerSecond
             val newGold = aiUpdatedState.gold + aiUpdatedState.goldPerSecond
+
+            val updatedGrid = aiUpdatedState.mapGrid.updateAIUnitsMarch(
+                aiTotalUnits = aiUpdatedState.aiArmyCount,
+                isAttacking = aiUpdatedState.isUnderAttack
+            )
+
             aiUpdatedState.copy(
                 food = newFood,
                 wood = newWood,
                 stone = newStone,
-                gold = newGold
+                gold = newGold,
+                mapGrid = updatedGrid
             )
         }
     }
 
-    // Map Tile Selection
+    // Touch RTS Control: Select Tile & Move Units
     fun selectTile(tile: com.kaloglu.dominium.origins.map.MapTile) {
+        val currentSelected = selectedTileCoords
+        if (currentSelected == null) {
+            if (tile.workersCount > 0 || tile.soldiersCount > 0) {
+                selectedTileCoords = Pair(tile.x, tile.y)
+                _gameState.update { state ->
+                    state.copy(
+                        mapGrid = state.mapGrid.copyWithTileSelected(tile.x, tile.y)
+                    )
+                }
+            } else {
+                _gameState.update { state ->
+                    state.copy(
+                        mapGrid = state.mapGrid.copyWithTileSelected(tile.x, tile.y)
+                    )
+                }
+            }
+        } else {
+            if (currentSelected.first == tile.x && currentSelected.second == tile.y) {
+                // Deselect
+                selectedTileCoords = null
+                _gameState.update { state ->
+                    state.copy(
+                        mapGrid = state.mapGrid.copyWithTileSelected(tile.x, tile.y)
+                    )
+                }
+            } else {
+                // Move unit from currentSelected to clicked tile
+                moveUnit(currentSelected.first, currentSelected.second, tile.x, tile.y)
+                selectedTileCoords = null
+            }
+        }
+    }
+
+    fun moveUnit(fromX: Int, fromY: Int, toX: Int, toY: Int) {
         _gameState.update { state ->
-            state.copy(
-                mapGrid = state.mapGrid.copyWithTileSelected(tile.x, tile.y)
-            )
+            val updatedGrid = state.mapGrid.copyWithUnitMoved(fromX, fromY, toX, toY)
+            state.copy(mapGrid = updatedGrid)
         }
     }
 
@@ -83,10 +124,12 @@ class GameViewModel : ViewModel() {
             val costFood = 50.0
             if (state.food >= costFood && state.population < state.maxPopulation) {
                 success = true
+                val updatedGrid = state.mapGrid.copyWithWorkerAdded(14, 14, 1) // Town Center at (14, 14)
                 state.copy(
                     food = state.food - costFood,
                     population = state.population + 1,
-                    idleWorkers = state.idleWorkers + 1
+                    idleWorkers = state.idleWorkers + 1,
+                    mapGrid = updatedGrid
                 )
             } else state
         }
@@ -258,40 +301,50 @@ class GameViewModel : ViewModel() {
             }
 
             if (requiredBuilding && state.food >= costFood && state.wood >= costWood && state.stone >= costStone) {
+                val barracksTile = state.mapGrid.tiles.find { it.building == BuildingType.BARRACKS && !it.isAI } ?: state.mapGrid.tiles.find { it.building == BuildingType.TOWN_CENTER && !it.isAI }
+                val targetX = barracksTile?.x ?: 14
+                val targetY = barracksTile?.y ?: 14
+
                 if (state.idleWorkers > 0) {
                     success = true
+                    val updatedGrid = state.mapGrid.copyWithSoldierAdded(targetX, targetY, 1)
                     when (type) {
                         UnitType.CLUBMAN -> state.copy(
                             food = state.food - costFood,
                             wood = state.wood - costWood,
                             stone = state.stone - costStone,
                             idleWorkers = state.idleWorkers - 1,
-                            clubmen = state.clubmen + 1
+                            clubmen = state.clubmen + 1,
+                            mapGrid = updatedGrid
                         )
                         UnitType.SPEARMAN -> state.copy(
                             food = state.food - costFood,
                             wood = state.wood - costWood,
                             stone = state.stone - costStone,
                             idleWorkers = state.idleWorkers - 1,
-                            spearmen = state.spearmen + 1
+                            spearmen = state.spearmen + 1,
+                            mapGrid = updatedGrid
                         )
                     }
                 } else if (state.population < state.maxPopulation) {
                     success = true
+                    val updatedGrid = state.mapGrid.copyWithSoldierAdded(targetX, targetY, 1)
                     when (type) {
                         UnitType.CLUBMAN -> state.copy(
                             food = state.food - costFood,
                             wood = state.wood - costWood,
                             stone = state.stone - costStone,
                             population = state.population + 1,
-                            clubmen = state.clubmen + 1
+                            clubmen = state.clubmen + 1,
+                            mapGrid = updatedGrid
                         )
                         UnitType.SPEARMAN -> state.copy(
                             food = state.food - costFood,
                             wood = state.wood - costWood,
                             stone = state.stone - costStone,
                             population = state.population + 1,
-                            spearmen = state.spearmen + 1
+                            spearmen = state.spearmen + 1,
+                            mapGrid = updatedGrid
                         )
                     }
                 } else state

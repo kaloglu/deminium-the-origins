@@ -19,9 +19,10 @@ fun ResourceBar(
 ) {
     Surface(
         modifier = modifier.fillMaxWidth(),
-        color = MaterialTheme.colorScheme.surfaceVariant,
-        tonalElevation = 4.dp,
-        shape = RoundedCornerShape(bottomStart = 16.dp, bottomEnd = 16.dp)
+        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.88f),
+        tonalElevation = 6.dp,
+        shadowElevation = 4.dp,
+        shape = RoundedCornerShape(bottomStart = 20.dp, bottomEnd = 20.dp)
     ) {
         Column(
             modifier = Modifier

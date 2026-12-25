@@ -229,4 +229,22 @@ class GameViewModelTest {
         assertEquals(1, viewModel.gameState.value.idleWorkers)
         assertEquals(1, viewModel.gameState.value.farmers)
     }
+
+    @Test
+    fun testUnitSelectionAndMovement() {
+        val viewModel = GameViewModel()
+        val grid = viewModel.gameState.value.mapGrid
+        val townCenterTile = grid.getTile(14, 14)!!
+        assertEquals(5, townCenterTile.workersCount)
+
+        // Select tile
+        viewModel.selectTile(townCenterTile)
+        assertTrue(viewModel.gameState.value.mapGrid.getTile(14, 14)!!.isSelected)
+
+        // Move unit to (14, 15)
+        viewModel.selectTile(grid.getTile(14, 15)!!)
+        val targetTile = viewModel.gameState.value.mapGrid.getTile(14, 15)!!
+        assertEquals(5, targetTile.workersCount)
+        assertEquals(0, viewModel.gameState.value.mapGrid.getTile(14, 14)!!.workersCount)
+    }
 }
