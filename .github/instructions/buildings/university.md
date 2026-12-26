@@ -29,3 +29,6 @@ Bu belge, **Dominium - The Origins** projesinde Üniversite binasında yürütü
 ## 🏛️ Uygulama ve Entegrasyon Kuralları
 - Üniversite araştırmaları yalnızca **Castle Age (Şato Çağı)** ve sonrasındaki **Imperial Age (İmparatorluk Çağı)** seviyelerinde açılabilir.
 - Araştırma süreleri ve maliyetleri, oyuncunun sahip olduğu şehir merkezi (Town Center) sayısına ve Bilge (Sage) birimlerinin varlığına göre dinamik olarak ölçeklenir.
+
+## 🗺️ Harita Kaplaması
+- **Footprint:** `3x4` tile.

@@ -22,6 +22,7 @@ fun WorkerPanel(
     onGatherStone: () -> Unit,
     onGatherGold: () -> Unit,
     onTrainPeasant: () -> Unit,
+    allowPeasantTraining: Boolean = false,
     modifier: Modifier = Modifier
 ) {
     val canAffordPeasant = state.food >= 50.0 && state.population < state.maxPopulation
@@ -46,13 +47,15 @@ fun WorkerPanel(
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.primary
                 )
-                Button(
-                    onClick = onTrainPeasant,
-                    enabled = canAffordPeasant,
-                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
-                    modifier = Modifier.heightIn(min = 36.dp)
-                ) {
-                    Text(text = "Köylü Eğit (🍖50)", style = MaterialTheme.typography.labelMedium)
+                if (allowPeasantTraining) {
+                    Button(
+                        onClick = onTrainPeasant,
+                        enabled = canAffordPeasant,
+                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
+                        modifier = Modifier.heightIn(min = 36.dp)
+                    ) {
+                        Text(text = "Köylü Eğit (🍖50)", style = MaterialTheme.typography.labelMedium)
+                    }
                 }
             }
             Spacer(modifier = Modifier.height(8.dp))

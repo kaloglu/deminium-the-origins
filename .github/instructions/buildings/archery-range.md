@@ -15,3 +15,6 @@ Okçuluk Okulu, uzak mesafeden düşman birliklerine ve binalarına hasar veren 
 - **İnşaat Maliyeti:** 200 Odun, 50 Altın
 - **İnşaat Süresi:** 25 saniye
 - **Sağlık (HP):** 1000
+
+## 🗺️ Harita Kaplaması
+- **Footprint:** `3x3` tile.

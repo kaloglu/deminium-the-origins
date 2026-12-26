@@ -39,3 +39,6 @@ Ekonomik verimliliği doğrudan destekleyen, köylülerin çalışma hızını a
 | **Seviye 1 (Erken Dönem)** | 100 Altın / 50 Odun | 30 Saniye | +1 Zırh / +1 Saldırı / +%5 Verim |
 | **Seviye 2 (Gelişmiş)** | 250 Altın / 150 Odun | 60 Saniye | +2 Zırh / +2 Saldırı / +%10 Verim |
 | **Seviye 3 (Usta / Imperial)** | 500 Altın / 300 Odun / 100 Taş | 120 Saniye | +3 Zırh / +3 Saldırı / +%15 Verim |
+
+## 🗺️ Harita Kaplaması
+- **Footprint:** `3x4` tile.

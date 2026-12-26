@@ -38,7 +38,10 @@ Ekibimiz, yazılım geliştirme yaşam döngüsünün (SDLC) farklı aşamaları
 
 ## 🔄 Çalışma Prensipleri ve İş Akışı
 
-1. **Planlı Geliştirme:** Her büyük özellik veya migrasyon öncesinde kapsamlı bir uygulama planı (`implementation_plan.artifact.md`) oluşturulur ve kullanıcı onayına sunulur.
-2. **Paralel ve Güvenli Araç Kullanımı:** Ajanlar, IDE entegrasyon araçlarını, derleme komutlarını ve dosya düzenleme mekanizmalarını güvenlik kurallarına uygun şekilde paralel veya sıralı olarak kullanır.
-3. **Sürekli Doğrulama:** Kod değişiklikleri sonrasında derleme (`gradle_build`) ve test süreçleri çalıştırılarak kararlılık doğrulanır.
-4. **Edge-to-Edge ve Material 3 Uyumluluğu:** Tüm UI bileşenlerinde modern Android standartları tavizsiz uygulanır.
+1. **Dil Kuralı:** Tüm kullanıcı yanıtları Türkçe olmalıdır. Markdown belgeleri, teknik planlar, açıklamalar ve `.md`/`.artifact.md` dosyaları da daima Türkçe yazılmalıdır.
+2. **Terminoloji:** Kod sembolleri, API adları, dosya yolları, kütüphane isimleri, yaygınlaştırılmış teknik terimler ve evrensel kabul görmüş İngilizce terimler (örneğin `MapGrid`, `MapTile`, `seed`, `viewport`, `fog of war`, `build`, `test`) orijinal biçimleriyle kullanılabilir.
+
+3. **Planlı Geliştirme:** Her büyük özellik veya migrasyon öncesinde kapsamlı bir uygulama planı (`implementation_plan.artifact.md`) oluşturulur ve kullanıcı onayına sunulur.
+4. **Paralel ve Güvenli Araç Kullanımı:** Ajanlar, IDE entegrasyon araçlarını, derleme komutlarını ve dosya düzenleme mekanizmalarını güvenlik kurallarına uygun şekilde paralel veya sıralı olarak kullanır.
+5. **Sürekli Doğrulama:** Kod değişiklikleri sonrasında derleme (`gradle_build`) ve test süreçleri çalıştırılarak kararlılık doğrulanır.
+6. **Edge-to-Edge ve Material 3 Uyumluluğu:** Tüm UI bileşenlerinde modern Android standartları tavizsiz uygulanır.

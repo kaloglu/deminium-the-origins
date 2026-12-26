@@ -12,3 +12,6 @@ Baraka, askeri gücün ilk adımı olan temel muharebe binasıdır. Erken çağl
 - **Maliyet:** 175 Odun
 - **İnşaat Süresi:** 20 saniye
 - **Sağlık (HP):** 1200
+
+## 🗺️ Harita Kaplaması
+- **Footprint:** `3x3` tile.

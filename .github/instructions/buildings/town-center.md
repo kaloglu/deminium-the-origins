@@ -1,4 +1,4 @@
-# Şehir Merkezi (Town Center) Talimatları
+# Şehir Merkezi (Town Center) Talimatları ve İnşaat Kuralları
 
 ## 🏛️ Genel Bakış
 Şehir Merkezi, medeniyetinizin kalbidir. Oyunun başlangıcında oyuncunun sahip olduğu ilk ve en kritik binadır. Tüm temel kaynakların depolandığı ve yeni köylülerin eğitildiği merkez üs görevi görür.
@@ -6,10 +6,17 @@
 ## ⚙️ Temel Özellikler ve Görevler
 - **Köylü Eğitimi:** Oyuncunun ekonomik motorunu besleyen köylü (`Villager`) birimleri buradan eğitilir.
 - **Kaynak Depolama:** Toplanan Yemek, Odun, Taş ve Altın kaynakları Şehir Merkezi'ne teslim edilerek envantere eklenir.
-- **Nüfus Kapasitesi:** Temel olarak +5 nüfus kapasitesi sağlar. Nüfusu artırmak için ek `house.md` binaları inşa edilmelidir.
+- **Nüfus Kapasitesi:** Temel olarak +5 nüfus kapasitesi sağlar.
 - **Çağ Atlama Merkezi:** Sonraki çağlara geçiş için gerekli teknolojik araştırmalar ve maliyet ödemeleri Şehir Merkezi üzerinden tetiklenir (`AgeUpSection`).
 
-## 🛠️ İnşaat ve Maliyet
+## 🛠️ İnşaat, Çekiç ve Üretim Kuralları
 - **Maliyet:** 350 Odun, 150 Taş
-- **İnşaat Süresi:** 45 saniye
+- **İnşaat Süresi (Temel):** Bina canı / (Köylü sayısı × Çekiç darbesi/sn × Darbe başına can). Örn. 2500 HP / (Köylü × 5 × 2).
+- **Çekiç Mekaniği:**
+  - Temel köylü: 1 saniyede 5 çekiç vurur, her çekiç 2 birim (can/yapı) üretir.
+  - Demirci Çekiç Geliştirmesi: Her çekiç %10 daha fazla yapı birimi üretir (`2 × (1 + 0,1 × seviye)`).
+  - Üniversite Mimarlık Eğitimi: Saniyede vurulan çekiç sayısı %10 artar (`5 × (1 + 0,1 × seviye)`).
 - **Sağlık (HP):** 2500
+
+## 🗺️ Harita Kaplaması
+- **Footprint:** `4x4` tile.

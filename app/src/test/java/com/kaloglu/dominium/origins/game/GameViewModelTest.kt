@@ -30,6 +30,9 @@ class GameViewModelTest {
     @Test
     fun testTrainPeasant() {
         val viewModel = GameViewModel()
+        viewModel.selectTile(
+            viewModel.gameState.value.mapGrid.getTile(14, 14)!!
+        )
         // Default state: food = 150.0, population = 5, maxPopulation = 10, idleWorkers = 5
         val initialFood = viewModel.gameState.value.food
         val initialPop = viewModel.gameState.value.population
@@ -82,6 +85,7 @@ class GameViewModelTest {
         viewModel.gatherWood(100.0)
         viewModel.gatherStone(100.0)
         viewModel.buildWoodcutterCamp()
+        finishConstruction(viewModel, BuildingType.WOODCUTTER_CAMP)
 
         val initialWood = viewModel.gameState.value.wood
         // woodPerSecond = woodcutters (1) * 1.0 + woodcutterCamps (1) * 0.5 = 1.5
@@ -103,6 +107,13 @@ class GameViewModelTest {
         // Build Woodcutter Camp (Wood: 20, Stone: 10)
         val success = viewModel.buildStructure(BuildingType.WOODCUTTER_CAMP)
         assertTrue(success)
+        assertEquals(0, viewModel.gameState.value.woodcutterCamps)
+        assertEquals(1, viewModel.gameState.value.constructionProjects.size)
+
+        // A second builder doubles output and completes this 200-health building in 10 seconds.
+        val project = viewModel.gameState.value.constructionProjects.single()
+        assertTrue(viewModel.addConstructionWorker(project.x, project.y))
+        viewModel.advanceMovementAndConstruction(10_000L)
         assertEquals(1, viewModel.gameState.value.woodcutterCamps)
         assertEquals(initialWood - 20.0, viewModel.gameState.value.wood, 0.001)
         assertEquals(initialStone - 10.0, viewModel.gameState.value.stone, 0.001)
@@ -124,6 +135,8 @@ class GameViewModelTest {
 
         // Build Barracks (Wood: 50, Stone: 30)
         assertTrue(viewModel.buildBarracks())
+        val barracks = finishConstruction(viewModel, BuildingType.BARRACKS)
+        viewModel.selectTile(barracks)
         assertEquals(1, viewModel.gameState.value.barracks)
 
         val initialFood = viewModel.gameState.value.food
@@ -156,9 +169,12 @@ class GameViewModelTest {
 
         // Now Blacksmith and Spearman should be buildable/trainable
         assertTrue(viewModel.buildBlacksmith())
+        finishConstruction(viewModel, BuildingType.BLACKSMITH)
         assertEquals(1, viewModel.gameState.value.blacksmiths)
 
         assertTrue(viewModel.buildBarracks())
+        val barracks = finishConstruction(viewModel, BuildingType.BARRACKS)
+        viewModel.selectTile(barracks)
         assertTrue(viewModel.trainSpearman())
         assertEquals(1, viewModel.gameState.value.spearmen)
 
@@ -200,6 +216,7 @@ class GameViewModelTest {
 
         // Build House (Wood: 40, Stone: 20)
         assertTrue(viewModel.buildHouse())
+        finishConstruction(viewModel, BuildingType.HOUSE)
 
         // 2. House should increase total population capacity by +5, but not alter current population or idle workers
         assertEquals(initialMaxPop + 5, viewModel.gameState.value.maxPopulation)
@@ -234,17 +251,54 @@ class GameViewModelTest {
     fun testUnitSelectionAndMovement() {
         val viewModel = GameViewModel()
         val grid = viewModel.gameState.value.mapGrid
-        val townCenterTile = grid.getTile(14, 14)!!
-        assertEquals(5, townCenterTile.workersCount)
+        val workerTile = grid.getTile(18, 14)!!
+        assertEquals(5, workerTile.workersCount)
 
         // Select tile
-        viewModel.selectTile(townCenterTile)
-        assertTrue(viewModel.gameState.value.mapGrid.getTile(14, 14)!!.isSelected)
+        viewModel.selectTile(workerTile)
+        assertTrue(viewModel.gameState.value.mapGrid.getTile(18, 14)!!.isSelected)
 
-        // Move unit to (14, 15)
-        viewModel.selectTile(grid.getTile(14, 15)!!)
-        val targetTile = viewModel.gameState.value.mapGrid.getTile(14, 15)!!
-        assertEquals(5, targetTile.workersCount)
-        assertEquals(0, viewModel.gameState.value.mapGrid.getTile(14, 14)!!.workersCount)
+        // Move one unit to (18, 15)
+        viewModel.selectTile(grid.getTile(18, 15)!!)
+        val targetTile = viewModel.gameState.value.mapGrid.getTile(18, 15)!!
+        assertEquals(0, targetTile.workersCount)
+        assertEquals(4, viewModel.gameState.value.mapGrid.getTile(18, 14)!!.workersCount)
+    }
+
+    @Test
+    fun constructionOutputUsesIndependentThreeLevelUpgrades() {
+        assertEquals(10.0, GameState().constructionHealthPerSecond, 0.001)
+        assertEquals(
+            11.0,
+            GameState(hammerUpgradeLevel = 1).constructionHealthPerSecond,
+            0.001
+        )
+        assertEquals(
+            11.0,
+            GameState(architectureUpgradeLevel = 1).constructionHealthPerSecond,
+            0.001
+        )
+        assertEquals(
+            12.1,
+            GameState(hammerUpgradeLevel = 1, architectureUpgradeLevel = 1)
+                .constructionHealthPerSecond,
+            0.001
+        )
+        assertEquals(
+            16.9,
+            GameState(hammerUpgradeLevel = 3, architectureUpgradeLevel = 3)
+                .constructionHealthPerSecond,
+            0.001
+        )
+    }
+
+    private fun finishConstruction(
+        viewModel: GameViewModel,
+        building: BuildingType
+    ): com.kaloglu.dominium.origins.map.MapTile {
+        val project = viewModel.gameState.value.constructionProjects
+            .first { it.building == building }
+        viewModel.advanceMovementAndConstruction(building.maxHealth * 100L)
+        return viewModel.gameState.value.mapGrid.getTile(project.x, project.y)!!
     }
 }

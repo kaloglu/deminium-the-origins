@@ -15,3 +15,6 @@ Kuşatma Atölyesi, düşmanın tahkim edilmiş şehir surlarını, kalelerini v
 - **İnşaat Maliyeti:** 350 Odun, 200 Taş, 150 Altın
 - **İnşaat Süresi:** 45 saniye
 - **Sağlık (HP):** 2000
+
+## 🗺️ Harita Kaplaması
+- **Footprint:** `3x3` tile.

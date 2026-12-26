@@ -13,13 +13,14 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Devices
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.kaloglu.dominium.origins.game.BuildingType
 import com.kaloglu.dominium.origins.game.GameViewModel
 import com.kaloglu.dominium.origins.map.MapView
 import com.kaloglu.dominium.origins.ui.components.*
 import com.kaloglu.dominium.origins.ui.theme.DominiumTheOriginsTheme
 
 enum class GamePanelType {
-    BUILDINGS, WORKERS, MILITARY, AGE_AND_OBJECTIVES
+    BUILDINGS, WORKERS, MILITARY, UPGRADES, AGE_AND_OBJECTIVES
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -30,6 +31,27 @@ fun MainGameScreen(
 ) {
     val gameState by viewModel.gameState.collectAsState()
     var activePanel by remember { mutableStateOf<GamePanelType?>(null) }
+    var pendingBuilding by remember { mutableStateOf<BuildingType?>(null) }
+    var builderCoordinates by remember { mutableStateOf<Pair<Int, Int>?>(null) }
+    var placementMessage by remember { mutableStateOf<String?>(null) }
+    val selectedTile = gameState.mapGrid.tiles.firstOrNull { it.isSelected }
+    val selectedBuilding = selectedTile?.takeIf { it.building != null }
+    val selectedWorker = selectedTile?.takeIf { it.workersCount > 0 }
+    val selectedWorkerIsIdle = selectedWorker != null &&
+        gameState.idleWorkers > 0 &&
+        gameState.mapGrid.workerTaskAt(selectedWorker.x, selectedWorker.y) == null
+
+    fun chooseBuilding(type: BuildingType) {
+        val builder = selectedWorker
+        if (builder == null || !selectedWorkerIsIdle) {
+            placementMessage = "İnşaat için seçili hücrede boş bir köylü olmalı."
+            return
+        }
+        builderCoordinates = builder.x to builder.y
+        pendingBuilding = type
+        placementMessage = "Yer seç: ${type.name} için boş ${type.footprint.first}x${type.footprint.second} alanına dokun."
+        activePanel = null
+    }
 
     Box(
         modifier = modifier.fillMaxSize()
@@ -39,7 +61,29 @@ fun MainGameScreen(
             mapGrid = gameState.mapGrid,
             gameState = gameState,
             onTileClick = { tile ->
-                viewModel.selectTile(tile)
+                val buildingType = pendingBuilding
+                if (buildingType != null) {
+                    val builder = builderCoordinates
+                    val started = builder?.let {
+                        viewModel.startConstruction(
+                            buildingType,
+                            tile.x,
+                            tile.y,
+                            it.first,
+                            it.second
+                        )
+                    } ?: false
+                    if (started) {
+                        pendingBuilding = null
+                        builderCoordinates = null
+                        placementMessage = null
+                    } else {
+                        placementMessage = "Bu alan uygun değil veya işçi/kaynak yetersiz."
+                    }
+                } else {
+                    placementMessage = null
+                    viewModel.selectTile(tile)
+                }
             },
             modifier = Modifier
                 .fillMaxSize()
@@ -61,10 +105,28 @@ fun MainGameScreen(
                     .clip(RoundedCornerShape(16.dp))
             )
 
-            if (gameState.isUnderAttack || gameState.aiActionLog.isNotBlank()) {
+            if (gameState.isUnderAttack) {
                 BattleNotificationBanner(
                     state = gameState,
                     modifier = Modifier.fillMaxWidth()
+                )
+            }
+        }
+
+        placementMessage?.let { message ->
+            Surface(
+                modifier = Modifier
+                    .align(Alignment.TopCenter)
+                    .statusBarsPadding()
+                    .padding(top = 132.dp)
+                    .padding(horizontal = 16.dp),
+                shape = RoundedCornerShape(12.dp),
+                color = MaterialTheme.colorScheme.surface.copy(alpha = 0.92f)
+            ) {
+                Text(
+                    text = message,
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
+                    style = MaterialTheme.typography.bodyMedium
                 )
             }
         }
@@ -80,44 +142,78 @@ fun MainGameScreen(
             tonalElevation = 8.dp,
             shadowElevation = 8.dp
         ) {
-            Row(
-                modifier = Modifier
-                    .padding(horizontal = 16.dp, vertical = 10.dp),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                // Buildings Button
-                RtsActionButton(
-                    icon = Icons.Rounded.Castle,
-                    label = "Bina",
-                    badge = if (gameState.townCenters == 0) "1" else null,
-                    onClick = { activePanel = GamePanelType.BUILDINGS }
-                )
-
-                // Workers Button
-                RtsActionButton(
-                    icon = Icons.Rounded.Group,
-                    label = "İşçi",
-                    badge = if (gameState.idleWorkers > 0) "${gameState.idleWorkers}" else null,
-                    badgeColor = MaterialTheme.colorScheme.error,
-                    onClick = { activePanel = GamePanelType.WORKERS }
-                )
-
-                // Military Button
-                RtsActionButton(
-                    icon = Icons.Rounded.Shield,
-                    label = "Asker",
-                    badge = "${gameState.clubmen + gameState.spearmen}",
-                    onClick = { activePanel = GamePanelType.MILITARY }
-                )
-
-                // Age & Objectives Button
-                RtsActionButton(
-                    icon = Icons.Rounded.Flag,
-                    label = "Çağ / Hedef",
-                    badge = gameState.currentAge.take(3),
-                    onClick = { activePanel = GamePanelType.AGE_AND_OBJECTIVES }
-                )
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                if (selectedBuilding != null) {
+                    val building = selectedBuilding.building!!
+                    val project = gameState.constructionProjects.firstOrNull {
+                        it.x == selectedBuilding.x && it.y == selectedBuilding.y
+                    }
+                    val remainingSeconds = project?.let {
+                        ((it.totalHealth - it.healthBuilt).coerceAtLeast(0.0) /
+                            (gameState.constructionHealthPerSecond * it.builderCount))
+                    }
+                    Text(
+                        text = if (project == null) {
+                            "${building.name} · Can ${selectedBuilding.buildingHealth}/${building.maxHealth}"
+                        } else {
+                            "${building.name} · İnşaat ${(project.progress * 100).toInt()}% · " +
+                                "${"%.1f".format(remainingSeconds)} sn"
+                        },
+                        modifier = Modifier.padding(top = 8.dp),
+                        style = MaterialTheme.typography.labelMedium
+                    )
+                }
+                Row(
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    if (selectedWorker != null) {
+                        RtsActionButton(
+                            icon = Icons.Rounded.Group,
+                            label = "Görev",
+                            badge = "${gameState.idleWorkers}",
+                            badgeColor = MaterialTheme.colorScheme.error,
+                            onClick = { activePanel = GamePanelType.WORKERS }
+                        )
+                        if (selectedWorkerIsIdle) {
+                            RtsActionButton(
+                                icon = Icons.Rounded.Build,
+                                label = "Bina",
+                                onClick = { activePanel = GamePanelType.BUILDINGS }
+                            )
+                        }
+                    }
+                    when (selectedBuilding?.takeUnless { it.isUnderConstruction }?.building) {
+                        BuildingType.TOWN_CENTER -> RtsActionButton(
+                            icon = Icons.Rounded.Group,
+                            label = "Köylü",
+                            onClick = { activePanel = GamePanelType.WORKERS }
+                        )
+                        BuildingType.BARRACKS -> RtsActionButton(
+                            icon = Icons.Rounded.Shield,
+                            label = "Asker",
+                            onClick = { activePanel = GamePanelType.MILITARY }
+                        )
+                        BuildingType.BLACKSMITH -> RtsActionButton(
+                            icon = Icons.Rounded.Build,
+                            label = "Geliştir",
+                            onClick = { activePanel = GamePanelType.UPGRADES }
+                        )
+                        BuildingType.UNIVERSITY -> RtsActionButton(
+                            icon = Icons.Rounded.Build,
+                            label = "Araştır",
+                            onClick = { activePanel = GamePanelType.UPGRADES }
+                        )
+                        else -> Unit
+                    }
+                    RtsActionButton(
+                        icon = Icons.Rounded.Flag,
+                        label = "Çağ / Hedef",
+                        badge = gameState.currentAge.take(3),
+                        onClick = { activePanel = GamePanelType.AGE_AND_OBJECTIVES }
+                    )
+                }
             }
         }
 
@@ -139,13 +235,15 @@ fun MainGameScreen(
                         GamePanelType.BUILDINGS -> {
                             BuildingPanel(
                                 state = gameState,
-                                onBuildTownCenter = { viewModel.buildTownCenter() },
-                                onBuildWoodcutterCamp = { viewModel.buildWoodcutterCamp() },
-                                onBuildMine = { viewModel.buildMine() },
-                                onBuildBarracks = { viewModel.buildBarracks() },
-                                onBuildFarm = { viewModel.buildFarm() },
-                                onBuildHouse = { viewModel.buildHouse() },
-                                onBuildBlacksmith = { viewModel.buildBlacksmith() }
+                                onBuildTownCenter = { chooseBuilding(BuildingType.TOWN_CENTER) },
+                                onBuildWoodcutterCamp = { chooseBuilding(BuildingType.WOODCUTTER_CAMP) },
+                                onBuildMine = { chooseBuilding(BuildingType.MINE) },
+                                onBuildBarracks = { chooseBuilding(BuildingType.BARRACKS) },
+                                onBuildFarm = { chooseBuilding(BuildingType.FARM) },
+                                onBuildHouse = { chooseBuilding(BuildingType.HOUSE) },
+                                onBuildBlacksmith = { chooseBuilding(BuildingType.BLACKSMITH) },
+                                onBuildUniversity = { chooseBuilding(BuildingType.UNIVERSITY) },
+                                onAddBuilder = { x, y -> viewModel.addConstructionWorker(x, y) }
                             )
                         }
                         GamePanelType.WORKERS -> {
@@ -157,7 +255,8 @@ fun MainGameScreen(
                                 onGatherWood = { viewModel.gatherWood() },
                                 onGatherStone = { viewModel.gatherStone() },
                                 onGatherGold = { viewModel.gatherGold() },
-                                onTrainPeasant = { viewModel.trainPeasant() }
+                                onTrainPeasant = { viewModel.trainPeasant() },
+                                allowPeasantTraining = selectedBuilding?.building == BuildingType.TOWN_CENTER
                             )
                         }
                         GamePanelType.MILITARY -> {
@@ -166,6 +265,65 @@ fun MainGameScreen(
                                 onTrainClubman = { viewModel.trainClubman() },
                                 onTrainSpearman = { viewModel.trainSpearman() }
                             )
+                        }
+                        GamePanelType.UPGRADES -> {
+                            Column(
+                                modifier = Modifier.fillMaxWidth(),
+                                verticalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                when (selectedBuilding?.building) {
+                                    BuildingType.BLACKSMITH -> {
+                                        Text("Demirci Geliştirmeleri", style = MaterialTheme.typography.titleMedium)
+                                        Text("Sopalı: ${gameState.clubmanDamage} hasar · " +
+                                            "${gameState.clubmanAttackIntervalMillis / 1_000.0} sn")
+                                        Button(
+                                            onClick = { viewModel.researchMeleeTraining() },
+                                            enabled = !gameState.meleeUpgradeResearched &&
+                                                gameState.food >= 100.0 && gameState.gold >= 100.0
+                                        ) {
+                                            Text("Yakın Dövüş · +1 hasar (100 yemek, 100 altın)")
+                                        }
+                                        Button(
+                                            onClick = { viewModel.researchAgilityTraining() },
+                                            enabled = !gameState.agilityUpgradeResearched &&
+                                                gameState.food >= 100.0 && gameState.wood >= 100.0
+                                        ) {
+                                            Text("Çeviklik · 1,9 sn saldırı aralığı (100 yemek, 100 odun)")
+                                        }
+                                        Text(
+                                            "Çekiç hızı: ${5.0 * (1.0 + 0.1 * gameState.hammerUpgradeLevel)} darbe/sn"
+                                        )
+                                        Button(
+                                            onClick = { viewModel.researchHammerUpgrade() },
+                                            enabled = gameState.hammerUpgradeLevel < 3 &&
+                                                gameState.food >= 100.0 && gameState.gold >= 100.0
+                                        ) {
+                                            Text(
+                                                "Çekiç Geliştirmesi ${gameState.hammerUpgradeLevel}/3 · " +
+                                                    "+%10 (100 yemek, 100 altın)"
+                                            )
+                                        }
+                                    }
+                                    BuildingType.UNIVERSITY -> {
+                                        Text("Üniversite Araştırmaları", style = MaterialTheme.typography.titleMedium)
+                                        Text(
+                                            "Darbe başına can: " +
+                                                "${2.0 * (1.0 + 0.1 * gameState.architectureUpgradeLevel)}"
+                                        )
+                                        Button(
+                                            onClick = { viewModel.researchArchitectureUpgrade() },
+                                            enabled = gameState.architectureUpgradeLevel < 3 &&
+                                                gameState.food >= 100.0 && gameState.wood >= 100.0
+                                        ) {
+                                            Text(
+                                                "Mimarlık ${gameState.architectureUpgradeLevel}/3 · " +
+                                                    "+%10 (100 yemek, 100 odun)"
+                                            )
+                                        }
+                                    }
+                                    else -> Unit
+                                }
+                            }
                         }
                         GamePanelType.AGE_AND_OBJECTIVES -> {
                             Column(

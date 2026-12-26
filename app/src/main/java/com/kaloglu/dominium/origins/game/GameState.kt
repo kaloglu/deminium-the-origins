@@ -1,6 +1,7 @@
 package com.kaloglu.dominium.origins.game
 
 import com.kaloglu.dominium.origins.map.MapGrid
+import kotlin.math.roundToLong
 
 data class GameState(
     val food: Double = 150.0,
@@ -17,8 +18,9 @@ data class GameState(
     val mines: Int = 0,
     val barracks: Int = 0,
     val farms: Int = 0,
-    val houses: Int = 1,
+    val houses: Int = 0,
     val blacksmiths: Int = 0,
+    val universities: Int = 0,
 
     // Assigned Workers & Units
     val woodcutters: Int = 0,
@@ -44,6 +46,12 @@ data class GameState(
     val currentAgeIndex: Int = 0, // 0: Taş Devri, 1: Tunç Devri, 2: Demir Devri, 3: Orta Çağ
     val isAgingUp: Boolean = false,
     val ageUpProgress: Float = 0f,
+    val constructionProjects: List<ConstructionProject> = emptyList(),
+    val hammerUpgradeLevel: Int = 0,
+    val architectureUpgradeLevel: Int = 0,
+    val meleeUpgradeResearched: Boolean = false,
+    val agilityUpgradeResearched: Boolean = false,
+    val attackOrder: AttackOrder? = null,
 
     // Map Grid State
     val mapGrid: MapGrid = MapGrid()
@@ -69,14 +77,71 @@ data class GameState(
 
     val aiArmyCount: Int
         get() = aiClubmen + aiSpearmen
+
+    val constructionHealthPerSecond: Double
+        get() = 5.0 * (1.0 + 0.1 * hammerUpgradeLevel.coerceIn(0, 3)) *
+            2.0 * (1.0 + 0.1 * architectureUpgradeLevel.coerceIn(0, 3))
+
+    val clubmanDamage: Int
+        get() = if (meleeUpgradeResearched || agilityUpgradeResearched) 6 else 5
+
+    val clubmanAttackIntervalMillis: Long
+        get() = if (agilityUpgradeResearched) 1_900L else 2_000L
+
+    val spearmanDamage: Int
+        get() = 8
+
+    val spearmanAttackIntervalMillis: Long
+        get() = 2_500L
 }
+
+data class ConstructionProject(
+    val x: Int,
+    val y: Int,
+    val building: BuildingType,
+    val totalHealth: Double,
+    val healthBuilt: Double = 0.0,
+    val builderCount: Int = 1
+) {
+    val progress: Float
+        get() = (healthBuilt / totalHealth).toFloat().coerceIn(0f, 1f)
+}
+
+data class AttackOrder(
+    val targetX: Int,
+    val targetY: Int,
+    val unitType: UnitType,
+    val unitCount: Int,
+    val elapsedMillis: Long = 0L
+)
 
 enum class ResourceType {
     FOOD, WOOD, STONE, GOLD
 }
 
 enum class BuildingType {
-    TOWN_CENTER, WOODCUTTER_CAMP, MINE, BARRACKS, FARM, HOUSE, BLACKSMITH
+    TOWN_CENTER, WOODCUTTER_CAMP, MINE, BARRACKS, FARM, HOUSE, BLACKSMITH, UNIVERSITY;
+
+    val footprint: Pair<Int, Int>
+        get() = when (this) {
+            TOWN_CENTER -> 4 to 4
+            WOODCUTTER_CAMP, MINE, FARM, HOUSE -> 2 to 2
+            BARRACKS -> 3 to 3
+            BLACKSMITH, UNIVERSITY -> 3 to 4
+        }
+
+    val maxHealth: Int
+        get() = when (this) {
+            TOWN_CENTER -> 500
+            HOUSE -> 180
+            else -> 200
+        }
+
+    val constructionDurationMillis: Long
+        get() = constructionDurationMillis(10.0)
+
+    fun constructionDurationMillis(healthPerSecond: Double): Long =
+        ((maxHealth / healthPerSecond * 10.0).roundToLong() * 100L)
 }
 
 enum class UnitType {

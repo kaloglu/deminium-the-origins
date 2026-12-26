@@ -16,6 +16,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.dp
 import com.kaloglu.dominium.origins.game.BuildingType
@@ -24,6 +25,12 @@ import com.kaloglu.dominium.origins.game.BuildingType
 fun MinimapView(
     mapGrid: MapGrid,
     modifier: Modifier = Modifier,
+    cameraOffsetX: Float = 0f,
+    cameraOffsetY: Float = 0f,
+    cameraCanvasWidth: Float = 0f,
+    cameraCanvasHeight: Float = 0f,
+    cameraTileSize: Float = 0f,
+    cameraScale: Float = 1f,
     onMinimapClick: (Int, Int) -> Unit = { _, _ -> }
 ) {
     val mapWidth = mapGrid.width
@@ -71,6 +78,7 @@ fun MinimapView(
                             TerrainType.FOREST -> Color(0xFF15803D)
                             TerrainType.STONE_MINE -> Color(0xFF64748B)
                             TerrainType.GOLD_MINE -> Color(0xFFFBBF24)
+                            TerrainType.FOOD_SOURCE -> Color(0xFF84CC16)
                         }
                     }
 
@@ -102,6 +110,23 @@ fun MinimapView(
                             center = Offset(xPos + tileW / 2f, yPos + tileH / 2f)
                         )
                     }
+                }
+
+                if (cameraCanvasWidth > 0f && cameraCanvasHeight > 0f && cameraTileSize > 0f) {
+                    val renderedTileSize = cameraTileSize * cameraScale
+                    val viewportLeftTile = (-cameraOffsetX / renderedTileSize).coerceIn(0f, mapWidth.toFloat())
+                    val viewportTopTile = (-cameraOffsetY / renderedTileSize).coerceIn(0f, mapHeight.toFloat())
+                    val viewportWidthTile =
+                        (cameraCanvasWidth / renderedTileSize).coerceAtMost(mapWidth.toFloat())
+                    val viewportHeightTile =
+                        (cameraCanvasHeight / renderedTileSize).coerceAtMost(mapHeight.toFloat())
+
+                    drawRect(
+                        color = Color(0xFFFACC15),
+                        topLeft = Offset(viewportLeftTile * tileW, viewportTopTile * tileH),
+                        size = Size(viewportWidthTile * tileW, viewportHeightTile * tileH),
+                        style = Stroke(width = 2f)
+                    )
                 }
             }
         }

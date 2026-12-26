@@ -4,5 +4,6 @@ enum class TerrainType {
     GRASS,
     FOREST,
     STONE_MINE,
-    GOLD_MINE
+    GOLD_MINE,
+    FOOD_SOURCE
 }

@@ -11,3 +11,7 @@ Ev, medeniyetinizin nüfus kapasitesini artıran temel sivil yapıdır. Nüfus s
 - **Maliyet:** 50 Odun
 - **İnşaat Süresi:** 10 saniye
 - **Sağlık (HP):** 500
+
+## 🗺️ Harita Kaplaması
+- **Footprint:** `2x2` tile.
+- Bir nüfus evinin tamamı tek bir bina footprint'i olarak çakışma kontrolüne tabidir.

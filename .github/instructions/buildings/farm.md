@@ -29,3 +29,7 @@
 - **Maliyet:** 75 Odun
 - **İnşaat Süresi:** 15 saniye
 - **Sağlık (HP):** 500
+
+## 🗺️ Harita Kaplaması
+- **Footprint:** `2x2` tile.
+- Çiftlik, yemek köylülerinin teslim noktası ve ek gıda üretim yapısıdır.

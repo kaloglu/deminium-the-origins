@@ -15,3 +15,6 @@ Ahır, mobilite (hareket kabiliyeti) ve ani baskın (raid) taktiklerinin temelin
 - **İnşaat Maliyeti:** 250 Odun, 100 Gıda
 - **İnşaat Süresi:** 30 saniye
 - **Sağlık (HP):** 1500
+
+## 🗺️ Harita Kaplaması
+- **Footprint:** `3x3` tile.
