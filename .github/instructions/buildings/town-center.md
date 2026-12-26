@@ -19,5 +19,14 @@
   - Üniversite Mimarlık Eğitimi: Saniyede vurulan çekiç sayısı %10 artar (`5 × (1 + 0,1 × seviye)`).
 - **Sağlık (HP):** 2500
 
+## ⏱️ Birim Eğitimi ve Süre Formülü (Köylü Eğitimi)
+Şehir Merkezi'nde eğitilen köylülerin eğitim süresi, kaynak maliyetlerine göre hesaplanır:
+- **Kaynak Başı Süre Katsayıları**:
+  - 1 birim Yemek (Et) = **0.022 saniye** ekler.
+  - 1 birim Odun = **0.033 saniye** ekler.
+  - 1 birim Altın / Taş = **0.02 saniye** ekler.
+- **Örnek**:
+  - Köylü (50 Yemek) = $50 \times 0.022 = \mathbf{1.1 \text{ saniye}}$.
+
 ## 🗺️ Harita Kaplaması
 - **Footprint:** `4x4` tile.

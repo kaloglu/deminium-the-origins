@@ -13,5 +13,12 @@ Kuşatma birimleri (`SiegeUnit`), savunma yapılarını, surları ve kaleleri yo
    - *Özellikler:* Enerji tabanlı tahrip gücü, binalara karşı kritik hasar çarpanı.
 
 ## 🛡️ Taktiksel Zayıflıklar ve Avantajlar
-- **Avantaj:** Surlar ve binalar üzerinde mutlak yıkıcı güç; tek vuruşta tahkimatları düşürme kapasitesi.
+- **Avantaj:** Surlar and binalar üzerinde mutlak yıkıcı güç; tek vuruşta tahkimatları düşürme kapasitesi.
 - **Dezavantaj:** Aşırı yavaş hareket hızı, korumasız kaldıklarında süvari ve piyadeler tarafından kolayca imha edilebilirler.
+
+## ⏱️ Kaynak Maliyetine Dayalı Birim Eğitim Süresi Formülü
+Kuşatma birimlerinin eğitim süresi, sahip oldukları kaynak maliyetlerine göre aşağıdaki katsayılar kullanılarak hesaplanır:
+- **Kaynak Başı Süre Katsayıları**:
+  - 1 birim Yemek (Et) = **0.022 saniye** ekler.
+  - 1 birim Odun = **0.033 saniye** ekler.
+  - 1 birim Altın / Taş = **0.02 saniye** ekler.

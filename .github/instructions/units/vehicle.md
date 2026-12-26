@@ -10,3 +10,10 @@ Endüstri Çağı ve özellikle Gelecek Çağ'da (`Future Age`) devreye giren a�
 
 ## 🛠️ Üretim ve Maliyet
 - Yüksek miktarda Altın, Taş ve özel enerji kaynakları gerektirir. Fabrika veya İleri Araştırma Merkezi binalarından üretilir.
+
+## ⏱️ Kaynak Maliyetine Dayalı Birim Eğitim Süresi Formülü
+Ağır araç ve gelecek çağ birimlerinin eğitim süresi, sahip oldukları kaynak maliyetlerine göre aşağıdaki katsayılar kullanılarak hesaplanır:
+- **Kaynak Başı Süre Katsayıları**:
+  - 1 birim Yemek (Et) = **0.022 saniye** ekler.
+  - 1 birim Odun = **0.033 saniye** ekler.
+  - 1 birim Altın / Taş = **0.02 saniye** ekler.

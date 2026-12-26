@@ -16,5 +16,12 @@ Okçuluk Okulu, uzak mesafeden düşman birliklerine ve binalarına hasar veren 
 - **İnşaat Süresi:** 25 saniye
 - **Sağlık (HP):** 1000
 
+## ⏱️ Birim Eğitimi ve Süre Formülü
+Okçuluk Okulunda üretilen birimlerin eğitim süresi, kaynak maliyetlerine göre hesaplanır:
+- **Kaynak Başı Süre Katsayıları**:
+  - 1 birim Yemek (Et) = **0.022 saniye** ekler.
+  - 1 birim Odun = **0.033 saniye** ekler.
+  - 1 birim Altın / Taş = **0.02 saniye** ekler.
+
 ## 🗺️ Harita Kaplaması
 - **Footprint:** `3x3` tile.

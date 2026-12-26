@@ -17,3 +17,10 @@ Süvari birimleri (`CavalryUnit`), yüksek hareket hızı, geniş görüş alan�
 ## 🛡️ Taktiksel Zayıflıklar ve Avantajlar
 - **Avantaj:** Okçulara ve kuşatma makinelerine karşı ezici üstünlük; hızlı konum değiştirme.
 - **Dezavantaj:** Mızraklı/Piyade birliklerinin karşı saldırılarına (anti-cavalry bonus) karşı yüksek hasar alırlar.
+
+## ⏱️ Kaynak Maliyetine Dayalı Birim Eğitim Süresi Formülü
+Süvari birimlerinin eğitim süresi, sahip oldukları kaynak maliyetlerine göre aşağıdaki katsayılar kullanılarak hesaplanır:
+- **Kaynak Başı Süre Katsayıları**:
+  - 1 birim Yemek (Et) = **0.022 saniye** ekler.
+  - 1 birim Odun = **0.033 saniye** ekler.
+  - 1 birim Altın / Taş = **0.02 saniye** ekler.

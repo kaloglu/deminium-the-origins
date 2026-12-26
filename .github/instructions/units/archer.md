@@ -17,3 +17,10 @@ Okçu birimleri (`ArcherUnit`), düşmanla doğrudan göğüs göğüse çatış
 ## 🛡️ Taktiksel Zayıflıklar ve Avantajlar
 - **Avantaj:** Surlar arkasından ateş edebilir; yakın dövüş süvarilerine karşı kilitlenme öncesi yüksek hasar verebilir.
 - **Dezavantaj:** Düşük yakın dövüş savunması; süvari baskınlarına ve mancınık alan hasarına karşı son derece savunmasızdır.
+
+## ⏱️ Kaynak Maliyetine Dayalı Birim Eğitim Süresi Formülü
+Okçu birimlerinin eğitim süresi, sahip oldukları kaynak maliyetlerine göre aşağıdaki katsayılar kullanılarak hesaplanır:
+- **Kaynak Başı Süre Katsayıları**:
+  - 1 birim Yemek (Et) = **0.022 saniye** ekler.
+  - 1 birim Odun = **0.033 saniye** ekler.
+  - 1 birim Altın / Taş = **0.02 saniye** ekler.
