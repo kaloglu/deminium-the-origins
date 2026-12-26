@@ -17,10 +17,10 @@ Kuşatma Atölyesi, düşmanın tahkim edilmiş şehir surlarını, kalelerini v
 - **Sağlık (HP):** 2000
 
 ## ⏱️ Birim Eğitimi ve Süre Formülü
-Kuşatma Atölyesinde üretilen kuşatma makinelerinin üretim süresi, kaynak maliyetlerine göre hesaplanır:
+Kuşatma Atölyesinde üretilen kuşatma makinelerinin üretim süresi, güncellenmiş kaynak maliyeti ve süre katsayılarına göre hesaplanır:
 - **Kaynak Başı Süre Katsayıları**:
-  - 1 birim Yemek (Et) = **0.022 saniye** ekler.
-  - 1 birim Odun = **0.033 saniye** ekler.
+  - 1 birim Yemek (Et) = **0.04 saniye** ekler.
+  - 1 birim Odun = **0.58 saniye** ekler.
   - 1 birim Altın / Taş = **0.02 saniye** ekler.
 
 ## 🗺️ Harita Kaplaması

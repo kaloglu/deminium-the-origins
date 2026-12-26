@@ -17,13 +17,13 @@ Kuşatma birimleri (`SiegeUnit`), savunma yapılarını, surları ve kaleleri yo
 - **Dezavantaj:** Aşırı yavaş hareket hızı, korumasız kaldıklarında süvari ve piyadeler tarafından kolayca imha edilebilirler.
 
 ## ⏱️ Kaynak Maliyetine Dayalı Birim Eğitim Süresi Formülü
-Kuşatma birimlerinin eğitim süresi, sahip oldukları kaynak maliyetlerine göre aşağıdaki katsayılar kullanılarak hesaplanır:
+Kuşatma birimlerinin eğitim süresi, güncellenmiş kaynak maliyeti ve süre katsayılarına göre hesaplanır:
 - **Kaynak Başı Süre Katsayıları**:
-  - 1 birim Yemek (Et) = **0.022 saniye** ekler.
-  - 1 birim Odun = **0.033 saniye** ekler.
+  - 1 birim Yemek (Et) = **0.04 saniye** ekler.
+  - 1 birim Odun = **0.58 saniye** ekler.
   - 1 birim Altın / Taş = **0.02 saniye** ekler.
-- **Birim Maliyetleri ve Eğitim Süreleri**:
-  - **Koçbaşı**: 200 Odun $\rightarrow$ $200 \times 0.033 = \mathbf{6.6 \text{ saniye}}$.
-  - **Mancınık**: 400 Odun, 300 Altın $\rightarrow$ $(400 \times 0.033) + (300 \times 0.02) = 13.2 + 6.0 = \mathbf{19.2 \text{ saniye}}$.
-  - **Katapult**: 350 Odun, 280 Altın $\rightarrow$ $(350 \times 0.033) + (280 \times 0.02) = 11.55 + 5.6 = \mathbf{17.15 \text{ saniye}}$.
-  - **Top**: 300 Taş, 300 Odun, 500 Altın $\rightarrow$ $(300 \times 0.02) + (300 \times 0.033) + (500 \times 0.02) = 6.0 + 9.9 + 10.0 = \mathbf{25.9 \text{ saniye}}$.
+- **Birim Maliyetleri ve Hedef Eğitim Süreleri**:
+  - **Koçbaşı**: 200 Odun $\rightarrow$ **6.6 saniye**.
+  - **Katapult**: 350 Odun, 280 Altın $\rightarrow$ **17.15 saniye**.
+  - **Mancınık**: 400 Odun, 300 Altın $\rightarrow$ **19.2 saniye**.
+  - **Top**: 300 Taş, 300 Odun, 500 Altın $\rightarrow$ **25.9 saniye**.

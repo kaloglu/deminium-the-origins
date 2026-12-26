@@ -19,11 +19,11 @@ Okçu birimleri (`ArcherUnit`), düşmanla doğrudan göğüs göğüse çatış
 - **Dezavantaj:** Düşük yakın dövüş savunması; süvari baskınlarına ve mancınık alan hasarına karşı son derece savunmasızdır.
 
 ## ⏱️ Kaynak Maliyetine Dayalı Birim Eğitim Süresi Formülü
-Okçu birimlerinin eğitim süresi, sahip oldukları kaynak maliyetlerine göre aşağıdaki katsayılar kullanılarak hesaplanır:
+Okçu birimlerinin eğitim süresi, güncellenmiş kaynak maliyeti ve süre katsayılarına göre hesaplanır:
 - **Kaynak Başı Süre Katsayıları**:
-  - 1 birim Yemek (Et) = **0.022 saniye** ekler.
-  - 1 birim Odun = **0.033 saniye** ekler.
+  - 1 birim Yemek (Et) = **0.04 saniye** ekler.
+  - 1 birim Odun = **0.58 saniye** ekler.
   - 1 birim Altın / Taş = **0.02 saniye** ekler.
-- **Birim Maliyetleri ve Eğitim Süreleri**:
-  - **Okçu**: 30 Et, 50 Odun $\rightarrow$ $(30 \times 0.022) + (50 \times 0.033) = 0.66 + 1.65 = \mathbf{2.31 \text{ saniye}}$.
-  - **Tüfekli**: 50 Et, 30 Odun, 30 Altın $\rightarrow$ $\mathbf{2.03 \text{ saniye}}$.
+- **Birim Maliyetleri ve Hedef Eğitim Süreleri**:
+  - **Okçu**: 30 Et, 50 Odun $\rightarrow$ **12 saniye**.
+  - **Tüfekli**: 50 Et, 30 Odun, 30 Altın $\rightarrow$ **23 saniye**.

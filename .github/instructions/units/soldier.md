@@ -13,11 +13,11 @@ Askeri birimler, oyuncunun topraklarını korumak, rakip üslere saldırmak ve h
 - **Formasyon ve Geri Çekilme:** Sağlığı azalan birimler otomatik olarak geri çekilme davranışı sergileyebilir.
 
 ## ⏱️ Kaynak Maliyetine Dayalı Birim Eğitim Süresi Formülü
-Askeri birimlerin eğitim süresi, sahip oldukları kaynak maliyetlerine göre aşağıdaki katsayılar kullanılarak hesaplanır:
+Askeri birimlerin eğitim süresi, güncellenmiş kaynak maliyeti ve süre katsayılarına göre aşağıdaki gibi hesaplanır:
 - **Kaynak Başı Süre Katsayıları**:
-  - 1 birim Yemek (Et) = **0.022 saniye** ekler.
-  - 1 birim Odun = **0.033 saniye** ekler.
+  - 1 birim Yemek (Et) = **0.04 saniye** ekler.
+  - 1 birim Odun = **0.58 saniye** ekler.
   - 1 birim Altın / Taş = **0.02 saniye** ekler.
-- **Birim Maliyetleri ve Eğitim Süreleri**:
-  - **Sopalı**: 30 Et, 10 Odun $\rightarrow$ $(30 \times 0.022) + (10 \times 0.033) = 0.66 + 0.33 = \mathbf{0.99 \text{ saniye}}$.
-  - **Mızraklı**: 50 Et, 30 Odun $\rightarrow$ $(50 \times 0.022) + (30 \times 0.033) = 1.1 + 0.99 = \mathbf{2.09 \text{ saniye}}$.
+- **Birim Maliyetleri ve Hedef Eğitim Süreleri**:
+  - **Sopalı**: 30 Et, 10 Odun $\rightarrow$ $(30 \times 0.04) + (10 \times 0.58) = 1.2 + 5.8 = \mathbf{7 \text{ saniye}}$.
+  - **Mızraklı**: 50 Et, 30 Odun $\rightarrow$ **12 saniye**.

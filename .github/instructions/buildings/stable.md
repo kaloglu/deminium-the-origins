@@ -17,10 +17,10 @@ Ahır, mobilite (hareket kabiliyeti) ve ani baskın (raid) taktiklerinin temelin
 - **Sağlık (HP):** 1500
 
 ## ⏱️ Birim Eğitimi ve Süre Formülü
-Ahırda üretilen süvari birimlerinin eğitim süresi, kaynak maliyetlerine göre hesaplanır:
+Ahırda üretilen süvari birimlerinin eğitim süresi, güncellenmiş kaynak maliyeti ve süre katsayılarına göre hesaplanır:
 - **Kaynak Başı Süre Katsayıları**:
-  - 1 birim Yemek (Et) = **0.022 saniye** ekler.
-  - 1 birim Odun = **0.033 saniye** ekler.
+  - 1 birim Yemek (Et) = **0.04 saniye** ekler.
+  - 1 birim Odun = **0.58 saniye** ekler.
   - 1 birim Altın / Taş = **0.02 saniye** ekler.
 
 ## 🗺️ Harita Kaplaması

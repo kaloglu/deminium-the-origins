@@ -14,13 +14,13 @@ Baraka, askeri gücün ilk adımı olan temel muharebe binasıdır. Erken çağl
 - **Sağlık (HP):** 1200
 
 ## ⏱️ Birim Eğitimi ve Süre Formülü
-Barakada üretilen askeri birimlerin eğitim süresi, kaynak maliyetlerine göre hesaplanır:
+Barakada üretilen askeri birimlerin eğitim süresi, güncellenmiş kaynak maliyeti ve süre katsayılarına göre hesaplanır:
 - **Kaynak Başı Süre Katsayıları**:
-  - 1 birim Yemek (Et) = **0.022 saniye** ekler.
-  - 1 birim Odun = **0.033 saniye** ekler.
+  - 1 birim Yemek (Et) = **0.04 saniye** ekler.
+  - 1 birim Odun = **0.58 saniye** ekler.
   - 1 birim Altın / Taş = **0.02 saniye** ekler.
 - **Örnek**:
-  - Sopalı Asker (50 Yemek + 10 Odun) = $(50 \times 0.022) + (10 \times 0.033) = 1.1 + 0.33 = \mathbf{1.43 \text{ saniye}}$.
+  - Sopalı Asker (30 Et, 10 Odun) = $(30 \times 0.04) + (10 \times 0.58) = 1.2 + 5.8 = \mathbf{7 \text{ saniye}}$.
 
 ## 🗺️ Harita Kaplaması
 - **Footprint:** `3x3` tile.
