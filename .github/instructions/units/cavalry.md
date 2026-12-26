@@ -26,5 +26,5 @@ Süvari birimlerinin eğitim süresi, güncellenmiş kaynak maliyeti ve süre ka
   - 1 birim Altın / Taş = **0.02 saniye** ekler.
 - **Birim Maliyetleri ve Hedef Eğitim Süreleri**:
   - **Gözcü**: 65 Et(2.6sn) -> (2.6sn)
-  - **Hafif Atlı**: 100 Et(4sn), 40 Odun(8.64sn) -> (12.64sn)
-  - **Ağır Atlı**: 120 Et(4.8sn), 60 Odun(12.96sn), 40 Altın(0.8sn) -> (18.56sn)
+  - **Hafif Atlı**: 100 Et(4sn), 50 Odun(10.8sn) -> (14.8sn)
+  - **Ağır Atlı**: 120 Et(4.8sn), 65 Odun(14.04sn), 45 Altın(0.9sn) -> (19.74sn)

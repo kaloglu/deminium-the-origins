@@ -26,4 +26,4 @@ Okçu birimlerinin eğitim süresi, güncellenmiş kaynak maliyeti ve süre kats
   - 1 birim Altın / Taş = **0.02 saniye** ekler.
 - **Birim Maliyetleri ve Hedef Eğitim Süreleri**:
   - **Okçu**: 30 Et(1.2sn), 40 Odun(8.64sn) -> (9.84sn)
-  - **Tüfekli**: 70 Et(2.8sn), 50 Odun(10.8sn), 40 Altın(0.8sn) -> (14.4sn)
+  - **Tüfekli**: 80 Et(3.2sn), 55 Odun(11.88sn), 45 Altın(0.9sn) -> (15.98sn)
