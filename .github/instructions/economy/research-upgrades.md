@@ -1,6 +1,22 @@
 # Teknoloji Ağacı - Kaynak ve Askeri Yükseltmeler (Research Upgrades)
 
-Bu belge, **Dominium - The Origins** projesinde kaynak binalarındaki toplama verimliliği ile askeri binalardaki eğitim hızı artışlarını ve genel ekonomi optimizasyon mekanizmalarını detaylandırır.
+Bu belge, **Dominium - The Origins** projesinde kaynak binalarındaki toplama verimliliği ile askeri binalardaki eğitim hızı artışlarını, genel ekonomi optimizasyon mekanizmalarını ve bileşik yükseltme kurallarını detaylandırır.
+
+## ⚙️ Bileşik Yükseltme Mekanizmaları (Compounding Upgrades)
+
+Projede ekonomik ve askeri verimlilik hesaplamalarında kullanılan iki temel bileşik yükseltme kuralı bulunmaktadır:
+
+1. **Demirci Yükseltmeleri (Blacksmith Upgrades):**
+   - Her çağda 2 kez yükseltilebilir.
+   - Demirci binasının açıldığı çağlardan itibaren toplam **6 kez** yükseltilir.
+   - Bileşik olarak **$1.1^6 \approx 1.77$** kat hızlanma ve verimlilik artışı sağlar.
+
+2. **Ustalık / Uzmanlık Yükseltmeleri (Mastery Upgrades):**
+   - İlgili kaynak binalarında (Oduncu Kampı, Maden Ocağı, Çiftlik vb.) geliştirilir.
+   - Her çağda 2 seviye yükselir (Taş Çağı / 0. Çağ dahil toplam 4 çağda **8 kez** yükseltilebilir).
+   - Bileşik olarak **$1.1^8 \approx 2.1438$** kat artış sağlar.
+
+---
 
 ## 🌾 1. Kaynak Toplama Verimliliği Yükseltmeleri (Resource Collection Upgrades)
 

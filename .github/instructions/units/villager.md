@@ -3,10 +3,17 @@
 ## 🧑‍🌾 Genel Bakış
 Köylü, oyunun ekonomik omurgasıdır. Medeniyetin inşası, kaynakların toplanması (odun, taş, altın, yemek) ve yeni binaların yükseltilmesi tamamen köylülerin çalışmasına bağlıdır.
 
+## ⚙️ Bileşik Yükseltme Kuralları (Compounding Upgrades)
+Projede köylü verimliliği ve inşaat hızları hesaplanırken aşağıdaki iki temel bileşik yükseltme kuralı uygulanır:
+1. **Demirci Yükseltmeleri (Blacksmith Upgrades):** Her çağda 2 kez yükseltilebilir. Demirci binasının geldiği çağlardan itibaren toplam **6 kez** yükseltilerek bileşik olarak **$1.1^6 \approx 1.77$** kat hızlanma/verimlilik sağlar.
+2. **Ustalık / Uzmanlık Yükseltmeleri (Mastery Upgrades):** İlgili kaynak binalarında (Oduncu Kampı, Maden Ocağı, Çiftlik vb.) geliştirilir. Her çağda 2 seviye yükselir (Taş Çağı / 0. Çağ dahil toplam 4 çağda **8 kez** yükseltilebilir). Bileşik olarak **$1.1^8 \approx 2.1438$** kat artış sağlar.
+
+---
+
 ## 🏗️ 1. İnşaat ve Çekiç Kuralları
 - **Temel Köylü:** 1 saniyede 5 çekiç darbesi vurur, her çekiç 2 birim (can/yapı) üretir (Temel üretim hızı: `5 × 2 = 10` can/sn).
-- **Demirci Çekiç Geliştirmesi:** Her çekiç darbesi %10 daha fazla yapı birimi (can) üretir (`2 × (1 + 0,1 × seviye)`).
-- **Üniversite Mimarlık Eğitimi:** Saniyede vurulan çekiç sayısı %10 artar (`5 × (1 + 0,1 × seviye)`).
+- **Demirci Çekiç Geliştirmesi:** Her çekiç darbesi %10 daha fazla yapı birimi (can) üretir (`2 × (1 + 0,1 × seviye)`). Demirci yükseltmeleri bileşik olarak 6 kademeye kadar ($1.1^6 \approx 1.77$) uygulanabilir.
+- **Üniversite Mimarlık Eğitimi / Ustalık:** Saniyede vurulan çekiç sayısı %10 artar (`5 × (1 + 0,1 × seviye)`).
 - **İnşaat Süresi Formülü:**
   `süre (sn) = bina canı / (köylü sayısı × çekiç darbesi/sn × darbe başına can)`
 
@@ -26,8 +33,8 @@ Köylü, oyunun ekonomik omurgasıdır. Medeniyetin inşası, kaynakların topla
 
 ## 🪵 2. Odun Toplama Kuralları
 - **Temel Köylü:** 1 saniyede 1 balta vuruşu yapar, her balta vuruşu 0.7 odun toplar (Temel odun hızı: `1 × 0,7 = 0,7` odun/sn).
-- **Demirci Balta Geliştirmesi:** Her balta vuruşunda %10 daha fazla odun toplanır (`0,7 × (1 + 0,1 × seviye)`).
-- **Oduncu Kampı Odunculuk Geliştirmesi:** Saniyede balta vurma hızı %10 artar (`1 × (1 + 0,1 × seviye)` - örn. 1. seviyede 1.1 balta/sn).
+- **Demirci Balta Geliştirmesi:** Her balta vuruşunda %10 daha fazla odun toplanır (`0,7 × (1 + 0,1 × seviye)` - Demirci bileşik yükseltmeleriyle desteklenir).
+- **Oduncu Kampı Ustalık / Odunculuk Geliştirmesi:** Saniyede balta vurma hızı %10 artar (`1 × (1 + 0,1 × seviye)` - Ustalık yükseltmeleri 8 kademeye kadar $1.1^8 \approx 2.1438$ kat artış sağlar).
 
 ---
 
@@ -35,13 +42,13 @@ Köylü, oyunun ekonomik omurgasıdır. Medeniyetin inşası, kaynakların topla
 
 ### Taş Toplama:
 - **Temel Köylü:** Saniyede 0.8 kazma vuruşu yapar, her kazma vuruşu 0.9 taş toplar (Temel taş hızı: `0,8 × 0,9 = 0,72` taş/sn).
-- **Demirci Kazma Geliştirmesi:** Her kazma vuruşunda %10 daha fazla taş üretilir (`0,9 × (1 + 0,1 × seviye)`).
-- **Maden Taş Uzmanlığı:** Saniyede vurulan kazma sayısı %10 artar (`0,8 × (1 + 0,1 × seviye)`).
+- **Demirci Kazma Geliştirmesi:** Her kazma vuruşunda %10 daha fazla taş üretilir (`0,9 × (1 + 0,1 × seviye)` - Demirci bileşik 6 kademe).
+- **Maden Taş Uzmanlığı (Ustalık Yükseltmesi):** Saniyede vurulan kazma sayısı %10 artar (`0,8 × (1 + 0,1 × seviye)` - Ustalık bileşik 8 kademe).
 
 ### Altın Toplama:
 - **Temel Köylü:** Saniyede 0.8 kazma vuruşu yapar, her kazma vuruşu 0.9 altın toplar (Temel altın hızı: `0,8 × 0,9 = 0,72` altın/sn).
-- **Demirci Altın Geliştirmesi:** Her kazma vuruşunda %10 daha fazla altın üretilir (`0,9 × (1 + 0,1 × seviye)`).
-- **Maden Altın Uzmanlığı:** Saniyede vurulan kazma sayısı %10 artar (`0,8 × (1 + 0,1 × seviye)`).
+- **Demirci Altın Geliştirmesi:** Her kazma vuruşunda %10 daha fazla altın üretilir (`0,9 × (1 + 0,1 × seviye)` - Demirci bileşik 6 kademe).
+- **Maden Altın Uzmanlığı (Ustalık Yükseltmesi):** Saniyede vurulan kazma sayısı %10 artar (`0,8 × (1 + 0,1 × seviye)` - Ustalık bileşik 8 kademe).
 
 ## ⚙️ Roller ve Kaynak Taşıma
 1. **Çiftçi (Farmer):** Yemek toplar.
