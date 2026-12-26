@@ -25,6 +25,12 @@ Köylülerin kaynak taşıma kapasiteleri ve depolama verimlilikleri iki temel m
 1. **Genel Taşıma Kapasitesi (Küfe / Sırt Çantası / El Arabası):**
    - Odun, Taş ve Altın gibi kaynaklar için köylülerin taşıma kapasitesi **Şehir Merkezi'nde (Town Center)** tüm köylüler için global olarak araştırılır ve geliştirilir.
    - 0. Çağ'dan (Taş Çağı) itibaren kademeli olarak (Küfe, Sırt Çantası, El Arabası vb. aşamalarla) yükseltilebilir.
+   - **Çağlara Göre Taşıma Kapasitesi Kademeleri:**
+     - 0. Çağ (Taş Çağı): Elinde taşır -> **5 birim**
+     - 1. Çağ: Sırt çantası kullanır -> **7.5 birim**
+     - 2. Çağ: Küfe kullanır -> **11 birim**
+     - 3. Çağ: El arabası kullanır -> **15 birim**
+     - 4. Çağ (Endüstriyel/Modern): Motorlu taşıma aracı / yük vagonu kullanır -> **20 birim**
 2. **Çiftlik Taşıma ve Üretim Geliştirmesi:**
    - Et / Yemek (Food/Meat) kaynakları için taşıma kapasitesi ve toplama/üretim verimliliği doğrudan **Çiftlikte (Farm)** geliştirilir.
 

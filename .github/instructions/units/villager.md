@@ -13,6 +13,12 @@ Projede köylü verimliliği ve inşaat hızları hesaplanırken aşağıdaki ik
 ## 🎒 Kaynak Taşıma Kapasitesi (Küfe / Sırt Çantası / El Arabası) Mekaniği
 Köylülerin topladıkları kaynakları depolara ulaştırırken kullandıkları taşıma kapasitesi ve verimlilikleri iki farklı koldan geliştirilir:
 1. **Genel Taşıma Kapasitesi (Odun, Taş, Altın):** Bu maden ve odun kaynakları için köylülerin taşıma kapasitesi (küfe, sırt çantası, el arabası vb. kademelerle) **Şehir Merkezi'nde (Town Center)** tüm köylüler için global olarak araştırılır ve 0. Çağ'dan (Taş Çağı) itibaren kademeli olarak yükseltilir.
+   - **Çağlara Göre Taşıma Kapasitesi Kademeleri:**
+     - 0. Çağ (Taş Çağı): Elinde taşır -> **5 birim**
+     - 1. Çağ: Sırt çantası kullanır -> **7.5 birim**
+     - 2. Çağ: Küfe kullanır -> **11 birim**
+     - 3. Çağ: El arabası kullanır -> **15 birim**
+     - 4. Çağ (Endüstriyel/Modern): Motorlu taşıma aracı / yük vagonu kullanır -> **20 birim**
 2. **Çiftlik Taşıma ve Üretim Geliştirmesi (Et / Yemek):** Yemek ve et kaynakları için taşıma kapasitesi ve toplama verimliliği doğrudan **Çiftlikte (Farm)** geliştirilir.
 
 ---
