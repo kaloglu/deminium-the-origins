@@ -62,25 +62,44 @@ Ekonomi binalarında (Değirmen, Maden Ocağı, Oduncu Kampı) araştırılan bu
 
 ---
 
-## ⚔️ 2. Askeri Eğitim Hızı Artışları (Military Training Speed Upgrades)
+## ⚔️ 2. Askeri Eğitim Hızı Artışları ve Terfi Sistemi (Military Training Speed Upgrades & Promotion System)
 
-Askeri binalarda (Kışla, Okçuluk Menzili, Ahır, Kuşatma Atölyesi, Liman/Donanma) birim üretim sürelerini kısaltan ve verimliliği artıran teknolojilerdir.
+Askeri binalarda (Kışla, Okçuluk Menzili, Ahır, Kuşatma Atölyesi, Liman/Donanma) birim üretim sürelerini kısaltan, terfi sağlayan ve verimliliği artıran teknolojilerdir.
 
-### Kışla (Barracks)
-- **Askeri Seferberlik (Conscription):** Piyade birimlerinin eğitim süresini %33 oranında kısaltır.
-- **Yerel Milis Eğitimi:** Piyadelerin maliyetini hafifçe düşürür ve çıkış hızını artırır.
+### 🎖️ Askeri Birim Terfi / Ünvan İsimlendirmeleri
+Birimler tecrübe kazandıkça ve askeri binalarda terfi ettirildikçe "Elit" kelimesi yerine şu prestijli tarihi unvanları alırlar:
+- **Seviye 0 (Temel):** Acemi / Standart Birlik
+- **Seviye 1:** `Kıdemli` (Senior / Seasoned)
+- **Seviye 2:** `Usta` (Veteran / Master)
+- **Seviye 3:** `Seçkin` (Elite / Elite Guard)
+- **Seviye 4:** `Gazi` (Battle-Hardened / Veteran Hero)
+- **Seviye 5:** `Seçkin Muhafız` (Imperial / Royal Guard)
 
-### Okçuluk Menzili (Archery Range)
-- **Hızlı Okçu Eğitimi:** Okçu ve arbaletçi birimlerinin eğitim kuyruğu hızını artırır.
-- **Kompozit Yay Teknolojisi:** Hem menzilli saldırı gücünü hem de üretim hızını destekler.
+### ⏱️ Askeri Eğitim Hızı Geliştirme Formülü
+Askeri binalarda yapılan **her 3 kademe terfi/geliştirme** ile birimlerin üretim hızı, birimin üretiminde kullanılan kaynak kompozisyonuna göre artar (eğitim süresi kısalır):
+- **Yemek (Et) bileşeni başına:** **%0.8 daha hızlı** üretilir/işlenir.
+- **Odun bileşeni başına:** **%0.3 daha hızlı** üretilir/işlenir.
+- **Altın bileşeni başına:** **%0.1 daha hızlı** üretilir/işlenir.
+- **Taş bileşeni başına:** **%0.1 daha hızlı** üretilir/işlenir.
 
-### Ahır (Stables)
-- **Süvari Akademisi:** Atlı birliklerin eğitim süresini kısaltır ve ahır kapasitesini optimize eder.
-- **Gelişmiş Ahır Bakımı:** Atların eğitim hızını artırırken birim başı altın maliyetini dengeler.
+**Formül:**
+$$\text{Hızlanma Oranı} = (\text{Yemek} \times 0.008) + (\text{Odun} \times 0.003) + (\text{Altın} \times 0.001) + (\text{Taş} \times 0.001)$$
+$$\text{Yeni Eğitim Süresi} = \frac{\text{Temel Eğitim Süresi}}{1 + \text{Hızlanma Oranı}}$$
 
-### Kuşatma Atölyesi ve Liman
-- **Kuşatma Uzmanlığı:** Kuşatma makinelerinin üretim süresini yarı yarıya azaltır.
-- **Tersane Donanımı:** Savaş gemilerinin ve nakliye teknelerinin inşa hızını hızlandırır.
+### 📊 Adım Adım Örnek Hesaplama (Mızraklı Birimi)
+Örnek olarak **Mızraklı** biriminin 3 kademe terfi/geliştirme sonrasında eğitim süresinin nasıl kısalacağını inceleyelim:
+1. **Mızraklı Maliyeti:** 40 Et, 35 Odun.
+2. **Temel Eğitim Süresi Hesabı (Kaynak Katsayılarıyla):**
+   - Yemek: $40 \times 0.04 = 1.6$ saniye
+   - Odun: $35 \times 0.216 = 7.56$ saniye
+   - **Toplam Temel Eğitim Süresi:** $1.6 + 7.56 = 9.16$ saniye.
+3. **3 Kademe Terfi/Geliştirme Sonrası Hızlanma Katkısı:**
+   - Yemek katkısı: $40 \times 0.008 = 0.32$ (%32 hızlanma)
+   - Odun katkısı: $35 \times 0.003 = 0.105$ (%10.5 hızlanma)
+   - **Toplam Hızlanma Oranı:** $\%32 + \%10.5 = \%42.5$ ($0.425$ kat hızlanma artışı).
+4. **Yeni Eğitim Süresi:**
+   - $\text{Yeni Süre} = \frac{9.16 \text{ sn}}{1 + 0.425} = \frac{9.16}{1.425} \approx 6.43$ saniye.
+   - Sonuç olarak, 3 kademe yükseltme sonrasında Mızraklı biriminin eğitim süresi **9.16 saniyeden 6.43 saniyeye** düşerek %42.5 daha hızlı üretilir hale gelir.
 
 ---
 
