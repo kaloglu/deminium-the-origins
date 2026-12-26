@@ -25,6 +25,6 @@ Süvari birimlerinin eğitim süresi, güncellenmiş kaynak maliyeti ve süre ka
   - 1 birim Odun = **0.58 saniye** ekler.
   - 1 birim Altın / Taş = **0.02 saniye** ekler.
 - **Birim Maliyetleri ve Hedef Eğitim Süreleri**:
-  - **Gözcü**: 65 Et $\rightarrow$ **3 saniye**.
-  - **Hafif Atlı**: 70 Et, 30 Odun $\rightarrow$ **19 saniye**.
-  - **Ağır Atlı**: 100 Et, 40 Odun, 20 Altın $\rightarrow$ **25 saniye**.
+  - **Gözcü**: 65 Et (3 sn) $\rightarrow$ **3 saniye**.
+  - **Hafif Atlı**: 70 Et, 30 Odun (19 sn) $\rightarrow$ **19 saniye**.
+  - **Ağır Atlı**: 100 Et, 40 Odun, 20 Altın (25 sn) $\rightarrow$ **25 saniye**.
