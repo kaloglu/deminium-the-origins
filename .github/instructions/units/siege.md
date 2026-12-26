@@ -23,7 +23,7 @@ Kuşatma birimlerinin eğitim süresi, güncellenmiş kaynak maliyeti ve süre k
   - 1 birim Odun = **0.216 saniye** ekler (örn. 10 odun = 2.16 sn, 50 odun = 10.8 sn).
   - 1 birim Altın / Taş = **0.02 saniye** ekler.
 - **Birim Maliyetleri ve Hedef Eğitim Süreleri**:
-  - **Koçbaşı**: 200 Odun(43.2sn) -> (43.2sn)
-  - **Katapult**: 350 Odun(75.6sn), 280 Altın(5.6sn) -> (81.2sn)
-  - **Mancınık**: 400 Odun(86.4sn), 300 Altın(6sn) -> (92.4sn)
-  - **Top**: 300 Odun(64.8sn), 300 Taş(6sn), 500 Altın(10sn) -> (80.8sn)
+  - **Koçbaşı**: 160 Odun(34.56sn) -> (34.56sn)
+  - **Katapult**: 250 Odun(54sn), 300 Altın(6sn) -> (60sn)
+  - **Mancınık**: 300 Odun(64.8sn), 350 Altın(7sn) -> (71.8sn)
+  - **Top**: 350 Taş(7sn), 200 Odun(43.2sn), 700 Altın(14sn) -> (64.2sn)

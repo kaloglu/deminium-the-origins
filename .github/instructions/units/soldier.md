@@ -19,5 +19,5 @@ Askeri birimlerin eğitim süresi, güncellenmiş kaynak maliyeti ve süre katsa
   - 1 birim Odun = **0.216 saniye** ekler (örn. 10 odun = 2.16 sn, 50 odun = 10.8 sn).
   - 1 birim Altın / Taş = **0.02 saniye** ekler.
 - **Birim Maliyetleri ve Hedef Eğitim Süreleri**:
-  - **Sopalı**: 30 Et(1.2sn), 10 Odun(2.16sn) -> (3.36sn)
-  - **Mızraklı**: 50 Et(2sn), 30 Odun(6.48sn) -> (8.48sn)
+  - **Sopalı**: 35 Et(1.4sn), 20 Odun(4.32sn) -> (5.72sn)
+  - **Mızraklı**: 40 Et(1.6sn), 40 Odun(8.64sn) -> (10.24sn)
