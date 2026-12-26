@@ -1,6 +1,6 @@
 # Dominium - Askeri Birimler Kademeli Üretim ve Terfi Süreleri Tablosu
 
-Bu belge, **Dominium - The Origins** projesindeki tüm askeri birimlerin (piyade, okçu, süvari, kuşatma ve ağır araç sınıfları) kaynak maliyetlerine dayalı temel eğitim sürelerini ve terfi/geliştirme seviyelerine ($L0, L1, L2, L3$) göre katlanarak hızlanan üretim sürelerini gösteren resmi referans tablosudur.
+Bu belge, **Dominium - The Origins** projesindeki tüm askeri birimlerin (piyade, okçu, süvari, kuşatma ve ağır araç sınıfları) kaynak maliyetlerine dayalı temel eğitim sürelerini ve net bileşik çarpan formülüne ($Süre = KaynakGereksinimi \times BirimSüresi \times L1 \times L2 \times L3$) göre terfi/geliştirme seviyelerine ($L0, L1, L2, L3$) göre güncellenmiş üretim sürelerini gösteren resmi referans tablosudur.
 
 ---
 
@@ -12,23 +12,28 @@ Askeri birimlerin temel eğitim süresi ($B$), üretimde kullanılan kaynak mikt
 - **1 birim Odun:** $0.216$ saniye
 - **1 birim Altın ve Taş:** $0.02$ saniye
 
-### 2. Seviye Bazlı Katlanmalı Hızlanma Mantığı
-Revize edilen gelişim oranlarına göre her kademede ($n \in \{0, 1, 2, 3\}$) kaynak türüne göre üretim süreleri katlanarak (çarpımsal olarak) azalmaktadır:
-- **Yemek (Et) birim süresi:** Her kademede **%0.9** daha hızlı ($0.04 \times (0.991)^n$ sn)
-  - L0: $0.04000\text{ sn}$
-  - L1: $0.03964\text{ sn}$
-  - L2: $0.03928\text{ sn}$
-  - L3: $0.03893\text{ sn}$
-- **Odun birim süresi:** Her kademede **%0.4** daha hızlı ($0.216 \times (0.996)^n$ sn)
-  - L0: $0.21600\text{ sn}$
-  - L1: $0.21514\text{ sn}$
-  - L2: $0.21428\text{ sn}$
-  - L3: $0.21342\text{ sn}$
-- **Altın ve Taş birim süresi:** Her kademede **%0.15** daha hızlı ($0.02 \times (0.9985)^n$ sn)
-  - L0: $0.02000\text{ sn}$
-  - L1: $0.01997\text{ sn}$
-  - L2: $0.01994\text{ sn}$
-  - L3: $0.01991\text{ sn}$
+### 2. Seviye Bazlı Net Bileşik Çarpan Katsayıları
+Her seviyede geçerli olan net bileşik çarpanlar:
+- **Yemek (Et):** $0.91$
+- **Odun:** $0.97$
+- **Altın ve Taş:** $0.99$
+
+Seviyelere göre çarpan kümülatif katlanma oranları ($n \in \{0, 1, 2, 3\}$):
+- **Yemek (Et):** $0.04 \times (0.91)^n$ sn
+  - L0 ($n=0$): $0.04000\text{ sn}$
+  - L1 ($n=1$): $0.03640\text{ sn}$
+  - L2 ($n=2$): $0.03312\text{ sn}$
+  - L3 ($n=3$): $0.03014\text{ sn}$
+- **Odun:** $0.216 \times (0.97)^n$ sn
+  - L0 ($n=0$): $0.21600\text{ sn}$
+  - L1 ($n=1$): $0.20952\text{ sn}$
+  - L2 ($n=2$): $0.20323\text{ sn}$
+  - L3 ($n=3$): $0.19714\text{ sn}$
+- **Altın ve Taş:** $0.02 \times (0.99)^n$ sn
+  - L0 ($n=0$): $0.02000\text{ sn}$
+  - L1 ($n=1$): $0.01980\text{ sn}$
+  - L2 ($n=2$): $0.01960\text{ sn}$
+  - L3 ($n=3$): $0.01941\text{ sn}$
 
 ---
 
@@ -36,16 +41,16 @@ Revize edilen gelişim oranlarına göre her kademede ($n \in \{0, 1, 2, 3\}$) k
 
 | Birim Adı | Sınıf / Çağ | Kaynak Maliyeti | Temel Süre (L0) | Kıdemli (L1) | Usta (L2) | Seçkin (L3) |
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: |
-| **Sopalı** | Piyade (Erken) | 35 Et, 20 Odun | **5.72 sn** | **5.69 sn** | **5.66 sn** | **5.63 sn** |
-| **Mızraklı** | Piyade (Savunma) | 40 Et, 35 Odun | **9.16 sn** | **9.12 sn** | **9.07 sn** | **9.03 sn** |
-| **Okçu** | Menzilli | 30 Et, 40 Odun | **9.84 sn** | **9.79 sn** | **9.75 sn** | **9.70 sn** |
-| **Hafif Atlı** | Süvari (Keşif) | 100 Et, 50 Odun | **14.80 sn** | **14.72 sn** | **14.64 sn** | **14.56 sn** |
-| **Ağır Atlı** | Süvari (Şövalye) | 120 Et, 65 Odun, 45 Altın | **19.74 sn** | **19.64 sn** | **19.54 sn** | **19.44 sn** |
-| **Tüfekli** | Menzilli (Endüstri) | 80 Et, 55 Odun, 45 Altın | **15.98 sn** | **15.90 sn** | **15.83 sn** | **15.75 sn** |
-| **Koçbaşı** | Kuşatma | 160 Odun | **34.56 sn** | **34.42 sn** | **34.28 sn** | **34.15 sn** |
-| **Katapult** | Kuşatma (Menzilli) | 250 Odun, 300 Altın | **60.00 sn** | **59.77 sn** | **59.55 sn** | **59.33 sn** |
-| **Mancınık** | Kuşatma (Ağır) | 300 Odun, 350 Altın | **71.80 sn** | **71.53 sn** | **71.26 sn** | **70.99 sn** |
-| **Top** | Kuşatma / Topçu | 200 Odun, 350 Taş, 700 Altın | **64.20 sn** | **64.00 sn** | **63.79 sn** | **63.59 sn** |
+| **Sopalı** | Piyade (Erken) | 35 Et, 20 Odun | **5.72 sn** | **5.46 sn** | **5.22 sn** | **5.00 sn** |
+| **Mızraklı** | Piyade (Savunma) | 40 Et, 35 Odun | **9.16 sn** | **8.79 sn** | **8.44 sn** | **8.11 sn** |
+| **Okçu** | Menzilli | 30 Et, 40 Odun | **9.84 sn** | **9.47 sn** | **9.12 sn** | **8.79 sn** |
+| **Hafif Atlı** | Süvari (Keşif) | 100 Et, 50 Odun | **14.80 sn** | **14.12 sn** | **13.47 sn** | **12.87 sn** |
+| **Ağır Atlı** | Süvari (Şövalye) | 120 Et, 65 Odun, 45 Altın | **19.74 sn** | **18.88 sn** | **18.07 sn** | **17.30 sn** |
+| **Tüfekli** | Menzilli (Endüstri) | 80 Et, 55 Odun, 45 Altın | **15.98 sn** | **15.33 sn** | **14.71 sn** | **14.13 sn** |
+| **Koçbaşı** | Kuşatma | 160 Odun | **34.56 sn** | **33.52 sn** | **32.52 sn** | **31.54 sn** |
+| **Katapult** | Kuşatma (Menzilli) | 250 Odun, 300 Altın | **60.00 sn** | **58.32 sn** | **56.69 sn** | **55.11 sn** |
+| **Mancınık** | Kuşatma (Ağır) | 300 Odun, 350 Altın | **71.80 sn** | **69.79 sn** | **67.83 sn** | **65.93 sn** |
+| **Top** | Kuşatma / Topçu | 200 Odun, 350 Taş, 700 Altın | **64.20 sn** | **62.69 sn** | **61.23 sn** | **59.80 sn** |
 
 ---
 
@@ -53,75 +58,75 @@ Revize edilen gelişim oranlarına göre her kademede ($n \in \{0, 1, 2, 3\}$) k
 
 ### 1. Sopalı
 - **Maliyet:** 35 Et, 20 Odun
-- **L0:** $(35 \times 0.040000) + (20 \times 0.216000) = \mathbf{5.72\text{ sn}}$
-- **L1:** $(35 \times 0.039640) + (20 \times 0.215136) = \mathbf{5.69\text{ sn}}$
-- **L2:** $(35 \times 0.039283) + (20 \times 0.214275) = \mathbf{5.66\text{ sn}}$
-- **L3:** $(35 \times 0.038930) + (20 \times 0.213418) = \mathbf{5.63\text{ sn}}$
+- **L0:** $(35 \times 0.04 \times 1.0) + (20 \times 0.216 \times 1.0) = \mathbf{5.72\text{ sn}}$
+- **L1:** $(35 \times 0.04 \times 0.91) + (20 \times 0.216 \times 0.97) = \mathbf{5.46\text{ sn}}$
+- **L2:** $(35 \times 0.04 \times 0.91^2) + (20 \times 0.216 \times 0.97^2) = \mathbf{5.22\text{ sn}}$
+- **L3:** $(35 \times 0.04 \times 0.91^3) + (20 \times 0.216 \times 0.97^3) = \mathbf{5.00\text{ sn}}$
 
 ### 2. Mızraklı
 - **Maliyet:** 40 Et, 35 Odun
-- **L0:** $(40 \times 0.040000) + (35 \times 0.216000) = \mathbf{9.16\text{ sn}}$
-- **L1:** $(40 \times 0.039640) + (35 \times 0.215136) = \mathbf{9.12\text{ sn}}$
-- **L2:** $(40 \times 0.039283) + (35 \times 0.214275) = \mathbf{9.07\text{ sn}}$
-- **L3:** $(40 \times 0.038930) + (35 \times 0.213418) = \mathbf{9.03\text{ sn}}$
+- **L0:** $(40 \times 0.04 \times 1.0) + (35 \times 0.216 \times 1.0) = \mathbf{9.16\text{ sn}}$
+- **L1:** $(40 \times 0.04 \times 0.91) + (35 \times 0.216 \times 0.97) = \mathbf{8.79\text{ sn}}$
+- **L2:** $(40 \times 0.04 \times 0.91^2) + (35 \times 0.216 \times 0.97^2) = \mathbf{8.44\text{ sn}}$
+- **L3:** $(40 \times 0.04 \times 0.91^3) + (35 \times 0.216 \times 0.97^3) = \mathbf{8.11\text{ sn}}$
 
 ### 3. Okçu
 - **Maliyet:** 30 Et, 40 Odun
-- **L0:** $(30 \times 0.040000) + (40 \times 0.216000) = \mathbf{9.84\text{ sn}}$
-- **L1:** $(30 \times 0.039640) + (40 \times 0.215136) = \mathbf{9.79\text{ sn}}$
-- **L2:** $(30 \times 0.039283) + (40 \times 0.214275) = \mathbf{9.75\text{ sn}}$
-- **L3:** $(30 \times 0.038930) + (40 \times 0.213418) = \mathbf{9.70\text{ sn}}$
+- **L0:** $(30 \times 0.04 \times 1.0) + (40 \times 0.216 \times 1.0) = \mathbf{9.84\text{ sn}}$
+- **L1:** $(30 \times 0.04 \times 0.91) + (40 \times 0.216 \times 0.97) = \mathbf{9.47\text{ sn}}$
+- **L2:** $(30 \times 0.04 \times 0.91^2) + (40 \times 0.216 \times 0.97^2) = \mathbf{9.12\text{ sn}}$
+- **L3:** $(30 \times 0.04 \times 0.91^3) + (40 \times 0.216 \times 0.97^3) = \mathbf{8.79\text{ sn}}$
 
 ### 4. Hafif Atlı
 - **Maliyet:** 100 Et, 50 Odun
-- **L0:** $(100 \times 0.040000) + (50 \times 0.216000) = \mathbf{14.80\text{ sn}}$
-- **L1:** $(100 \times 0.039640) + (50 \times 0.215136) = \mathbf{14.72\text{ sn}}$
-- **L2:** $(100 \times 0.039283) + (50 \times 0.214275) = \mathbf{14.64\text{ sn}}$
-- **L3:** $(100 \times 0.038930) + (50 \times 0.213418) = \mathbf{14.56\text{ sn}}$
+- **L0:** $(100 \times 0.04 \times 1.0) + (50 \times 0.216 \times 1.0) = \mathbf{14.80\text{ sn}}$
+- **L1:** $(100 \times 0.04 \times 0.91) + (50 \times 0.216 \times 0.97) = \mathbf{14.12\text{ sn}}$
+- **L2:** $(100 \times 0.04 \times 0.91^2) + (50 \times 0.216 \times 0.97^2) = \mathbf{13.47\text{ sn}}$
+- **L3:** $(100 \times 0.04 \times 0.91^3) + (50 \times 0.216 \times 0.97^3) = \mathbf{12.87\text{ sn}}$
 
 ### 5. Ağır Atlı
 - **Maliyet:** 120 Et, 65 Odun, 45 Altın
-- **L0:** $(120 \times 0.040000) + (65 \times 0.216000) + (45 \times 0.020000) = \mathbf{19.74\text{ sn}}$
-- **L1:** $(120 \times 0.039640) + (65 \times 0.215136) + (45 \times 0.019970) = \mathbf{19.64\text{ sn}}$
-- **L2:** $(120 \times 0.039283) + (65 \times 0.214275) + (45 \times 0.019940) = \mathbf{19.54\text{ sn}}$
-- **L3:** $(120 \times 0.038930) + (65 \times 0.213418) + (45 \times 0.019910) = \mathbf{19.44\text{ sn}}$
+- **L0:** $(120 \times 0.04 \times 1.0) + (65 \times 0.216 \times 1.0) + (45 \times 0.02 \times 1.0) = \mathbf{19.74\text{ sn}}$
+- **L1:** $(120 \times 0.04 \times 0.91) + (65 \times 0.216 \times 0.97) + (45 \times 0.02 \times 0.99) = \mathbf{18.88\text{ sn}}$
+- **L2:** $(120 \times 0.04 \times 0.91^2) + (65 \times 0.216 \times 0.97^2) + (45 \times 0.02 \times 0.99^2) = \mathbf{18.07\text{ sn}}$
+- **L3:** $(120 \times 0.04 \times 0.91^3) + (65 \times 0.216 \times 0.97^3) + (45 \times 0.02 \times 0.99^3) = \mathbf{17.30\text{ sn}}$
 
 ### 6. Tüfekli
 - **Maliyet:** 80 Et, 55 Odun, 45 Altın
-- **L0:** $(80 \times 0.040000) + (55 \times 0.216000) + (45 \times 0.020000) = \mathbf{15.98\text{ sn}}$
-- **L1:** $(80 \times 0.039640) + (55 \times 0.215136) + (45 \times 0.019970) = \mathbf{15.90\text{ sn}}$
-- **L2:** $(80 \times 0.039283) + (55 \times 0.214275) + (45 \times 0.019940) = \mathbf{15.83\text{ sn}}$
-- **L3:** $(80 \times 0.038930) + (55 \times 0.213418) + (45 \times 0.019910) = \mathbf{15.75\text{ sn}}$
+- **L0:** $(80 \times 0.04 \times 1.0) + (55 \times 0.216 \times 1.0) + (45 \times 0.02 \times 1.0) = \mathbf{15.98\text{ sn}}$
+- **L1:** $(80 \times 0.04 \times 0.91) + (55 \times 0.216 \times 0.97) + (45 \times 0.02 \times 0.99) = \mathbf{15.33\text{ sn}}$
+- **L2:** $(80 \times 0.04 \times 0.91^2) + (55 \times 0.216 \times 0.97^2) + (45 \times 0.02 \times 0.99^2) = \mathbf{14.71\text{ sn}}$
+- **L3:** $(80 \times 0.04 \times 0.91^3) + (55 \times 0.216 \times 0.97^3) + (45 \times 0.02 \times 0.99^3) = \mathbf{14.13\text{ sn}}$
 
 ### 7. Koçbaşı
 - **Maliyet:** 160 Odun
-- **L0:** $(160 \times 0.216000) = \mathbf{34.56\text{ sn}}$
-- **L1:** $(160 \times 0.215136) = \mathbf{34.42\text{ sn}}$
-- **L2:** $(160 \times 0.214275) = \mathbf{34.28\text{ sn}}$
-- **L3:** $(160 \times 0.213418) = \mathbf{34.15\text{ sn}}$
+- **L0:** $(160 \times 0.216 \times 1.0) = \mathbf{34.56\text{ sn}}$
+- **L1:** $(160 \times 0.216 \times 0.97) = \mathbf{33.52\text{ sn}}$
+- **L2:** $(160 \times 0.216 \times 0.97^2) = \mathbf{32.52\text{ sn}}$
+- **L3:** $(160 \times 0.216 \times 0.97^3) = \mathbf{31.54\text{ sn}}$
 
 ### 8. Katapult
 - **Maliyet:** 250 Odun, 300 Altın
-- **L0:** $(250 \times 0.216000) + (300 \times 0.020000) = \mathbf{60.00\text{ sn}}$
-- **L1:** $(250 \times 0.215136) + (300 \times 0.019970) = \mathbf{59.77\text{ sn}}$
-- **L2:** $(250 \times 0.214275) + (300 \times 0.019940) = \mathbf{59.55\text{ sn}}$
-- **L3:** $(250 \times 0.213418) + (300 \times 0.019910) = \mathbf{59.33\text{ sn}}$
+- **L0:** $(250 \times 0.216 \times 1.0) + (300 \times 0.02 \times 1.0) = \mathbf{60.00\text{ sn}}$
+- **L1:** $(250 \times 0.216 \times 0.97) + (300 \times 0.02 \times 0.99) = \mathbf{58.32\text{ sn}}$
+- **L2:** $(250 \times 0.216 \times 0.97^2) + (300 \times 0.02 \times 0.99^2) = \mathbf{56.69\text{ sn}}$
+- **L3:** $(250 \times 0.216 \times 0.97^3) + (300 \times 0.02 \times 0.99^3) = \mathbf{55.11\text{ sn}}$
 
 ### 9. Mancınık
 - **Maliyet:** 300 Odun, 350 Altın
-- **L0:** $(300 \times 0.216000) + (350 \times 0.020000) = \mathbf{71.80\text{ sn}}$
-- **L1:** $(300 \times 0.215136) + (350 \times 0.019970) = \mathbf{71.53\text{ sn}}$
-- **L2:** $(300 \times 0.214275) + (350 \times 0.019940) = \mathbf{71.26\text{ sn}}$
-- **L3:** $(300 \times 0.213418) + (350 \times 0.019910) = \mathbf{70.99\text{ sn}}$
+- **L0:** $(300 \times 0.216 \times 1.0) + (350 \times 0.02 \times 1.0) = \mathbf{71.80\text{ sn}}$
+- **L1:** $(300 \times 0.216 \times 0.97) + (350 \times 0.02 \times 0.99) = \mathbf{69.79\text{ sn}}$
+- **L2:** $(300 \times 0.216 \times 0.97^2) + (350 \times 0.02 \times 0.99^2) = \mathbf{67.83\text{ sn}}$
+- **L3:** $(300 \times 0.216 \times 0.97^3) + (350 \times 0.02 \times 0.99^3) = \mathbf{65.93\text{ sn}}$
 
 ### 10. Top
 - **Maliyet:** 200 Odun, 350 Taş, 700 Altın
-- **L0:** $(200 \times 0.216000) + (350 \times 0.020000) + (700 \times 0.020000) = \mathbf{64.20\text{ sn}}$
-- **L1:** $(200 \times 0.215136) + (350 \times 0.019970) + (700 \times 0.019970) = \mathbf{64.00\text{ sn}}$
-- **L2:** $(200 \times 0.214275) + (350 \times 0.019940) + (700 \times 0.019940) = \mathbf{63.79\text{ sn}}$
-- **L3:** $(200 \times 0.213418) + (350 \times 0.019910) + (700 \times 0.019910) = \mathbf{63.59\text{ sn}}$
+- **L0:** $(200 \times 0.216 \times 1.0) + (350 \times 0.02 \times 1.0) + (700 \times 0.02 \times 1.0) = \mathbf{64.20\text{ sn}}$
+- **L1:** $(200 \times 0.216 \times 0.97) + (350 \times 0.02 \times 0.99) + (700 \times 0.02 \times 0.99) = \mathbf{62.69\text{ sn}}$
+- **L2:** $(200 \times 0.216 \times 0.97^2) + (350 \times 0.02 \times 0.99^2) + (700 \times 0.02 \times 0.99^2) = \mathbf{61.23\text{ sn}}$
+- **L3:** $(200 \times 0.216 \times 0.97^3) + (350 \times 0.02 \times 0.99^3) + (700 \times 0.02 \times 0.99^3) = \mathbf{59.80\text{ sn}}$
 
 ---
 
 ## 🎯 Sonuç ve Entegrasyon
-Bu güncellenmiş tablo, revize edilen kademeli gelişim oranlarına (%0.9 et, %0.4 odun, %0.15 altın ve taş) göre askeri birimlerin üretim hızı optimizasyonlarını tam matematiksel tutarlılıkla yansıtmaktadır.
+Bu güncellenmiş tablo, net bileşik çarpan formülüne (Et için 0.91, Odun için 0.97, Altın/Taş için 0.99) göre askeri birimlerin üretim hızı optimizasyonlarını tam matematiksel tutarlılıkla ve Türkçe açıklamalarla yansıtmaktadır.
