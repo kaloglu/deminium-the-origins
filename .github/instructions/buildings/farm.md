@@ -25,6 +25,9 @@
 - **Ekonomik Katkı:** Toplanan gıdalar doğrudan Şehir Merkezi'ne (`town-center.md`) aktarılarak köylü eğitimi (`villager.md`) ve çağ atlama maliyetlerinin karşılanmasında temel rol oynamaktadır.
 - **Sürdürülebilirlik:** Avcılık ve toplama kaynakları tükendiğinde dahi çiftlikler sınırsız veya uzun ömürlü yenilenebilir gıda kaynağı sunar.
 
+## 🎒 Çiftlik Taşıma ve Üretim Geliştirmesi
+- Çiftlikler, yalnızca gıda üretmekle kalmaz; aynı zamanda **Et / Yemek (Food/Meat)** kaynakları için köylülerin taşıma kapasitesini ve üretim/toplama verimliliğini doğrudan çiftlik binası içinde geliştiren özel yükseltme mekanizmalarına ev sahipliği yapar.
+
 ## 🛠️ İnşaat ve Maliyet
 - **Maliyet:** 75 Odun
 - **İnşaat Süresi:** 15 saniye

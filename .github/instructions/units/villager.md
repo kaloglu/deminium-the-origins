@@ -10,6 +10,13 @@ Projede köylü verimliliği ve inşaat hızları hesaplanırken aşağıdaki ik
 
 ---
 
+## 🎒 Kaynak Taşıma Kapasitesi (Küfe / Sırt Çantası / El Arabası) Mekaniği
+Köylülerin topladıkları kaynakları depolara ulaştırırken kullandıkları taşıma kapasitesi ve verimlilikleri iki farklı koldan geliştirilir:
+1. **Genel Taşıma Kapasitesi (Odun, Taş, Altın):** Bu maden ve odun kaynakları için köylülerin taşıma kapasitesi (küfe, sırt çantası, el arabası vb. kademelerle) **Şehir Merkezi'nde (Town Center)** tüm köylüler için global olarak araştırılır ve 0. Çağ'dan (Taş Çağı) itibaren kademeli olarak yükseltilir.
+2. **Çiftlik Taşıma ve Üretim Geliştirmesi (Et / Yemek):** Yemek ve et kaynakları için taşıma kapasitesi ve toplama verimliliği doğrudan **Çiftlikte (Farm)** geliştirilir.
+
+---
+
 ## 🏗️ 1. İnşaat ve Çekiç Kuralları
 - **Temel Köylü:** 1 saniyede 5 çekiç darbesi vurur, her çekiç 2 birim (can/yapı) üretir (Temel üretim hızı: `5 × 2 = 10` can/sn).
 - **Demirci Çekiç Geliştirmesi:** Her çekiç darbesi %10 daha fazla yapı birimi (can) üretir (`2 × (1 + 0,1 × seviye)`). Demirci yükseltmeleri bileşik olarak 6 kademeye kadar ($1.1^6 \approx 1.77$) uygulanabilir.

@@ -18,6 +18,18 @@ Projede ekonomik ve askeri verimlilik hesaplamalarında kullanılan iki temel bi
 
 ---
 
+## 🎒 Taşıma Kapasitesi (Küfe / Sırt Çantası / El Arabası) ve Çiftlik Geliştirmeleri
+
+Köylülerin kaynak taşıma kapasiteleri ve depolama verimlilikleri iki temel mekanizma üzerinden yönetilir ve geliştirilir:
+
+1. **Genel Taşıma Kapasitesi (Küfe / Sırt Çantası / El Arabası):**
+   - Odun, Taş ve Altın gibi kaynaklar için köylülerin taşıma kapasitesi **Şehir Merkezi'nde (Town Center)** tüm köylüler için global olarak araştırılır ve geliştirilir.
+   - 0. Çağ'dan (Taş Çağı) itibaren kademeli olarak (Küfe, Sırt Çantası, El Arabası vb. aşamalarla) yükseltilebilir.
+2. **Çiftlik Taşıma ve Üretim Geliştirmesi:**
+   - Et / Yemek (Food/Meat) kaynakları için taşıma kapasitesi ve toplama/üretim verimliliği doğrudan **Çiftlikte (Farm)** geliştirilir.
+
+---
+
 ## 🌾 1. Kaynak Toplama Verimliliği Yükseltmeleri (Resource Collection Upgrades)
 
 Ekonomi binalarında (Değirmen, Maden Ocağı, Oduncu Kampı) araştırılan bu teknolojiler, köylülerin kaynak taşıma kapasitesini ve toplama hızını artırır.

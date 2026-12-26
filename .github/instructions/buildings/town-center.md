@@ -6,6 +6,7 @@
 ## ⚙️ Temel Özellikler ve Görevler
 - **Köylü Eğitimi:** Oyuncunun ekonomik motorunu besleyen köylü (`Villager`) birimleri buradan eğitilir.
 - **Kaynak Depolama:** Toplanan Yemek, Odun, Taş ve Altın kaynakları Şehir Merkezi'ne teslim edilerek envantere eklenir.
+- **Genel Taşıma Kapasitesi Araştırma Merkezi (Küfe / Sırt Çantası / El Arabası):** Odun, Taş ve Altın kaynakları için tüm köylülere ait genel taşıma kapasitesi yükseltmeleri global olarak Şehir Merkezi'nde araştırılır. 0. Çağ'dan (Taş Çağı) itibaren kademeli olarak yükseltilebilir.
 - **Nüfus Kapasitesi:** Temel olarak +5 nüfus kapasitesi sağlar.
 - **Çağ Atlama Merkezi:** Sonraki çağlara geçiş için gerekli teknolojik araştırmalar ve maliyet ödemeleri Şehir Merkezi üzerinden tetiklenir (`AgeUpSection`).
 
