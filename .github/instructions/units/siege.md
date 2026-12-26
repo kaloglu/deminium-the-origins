@@ -20,10 +20,10 @@ Kuşatma birimleri (`SiegeUnit`), savunma yapılarını, surları ve kaleleri yo
 Kuşatma birimlerinin eğitim süresi, güncellenmiş kaynak maliyeti ve süre katsayılarına göre hesaplanır:
 - **Kaynak Başı Süre Katsayıları**:
   - 1 birim Yemek (Et) = **0.04 saniye** ekler.
-  - 1 birim Odun = **0.58 saniye** ekler.
+  - 1 birim Odun = **0.216 saniye** ekler (örn. 10 odun = 2.16 sn, 50 odun = 10.8 sn).
   - 1 birim Altın / Taş = **0.02 saniye** ekler.
 - **Birim Maliyetleri ve Hedef Eğitim Süreleri**:
-  - **Koçbaşı**: 200 Odun(116sn) -> (116sn)
-  - **Katapult**: 350 Odun(203sn), 280 Altın(5.6sn) -> (208.6sn)
-  - **Mancınık**: 400 Odun(232sn), 300 Altın(6sn) -> (238sn)
-  - **Top**: 300 Taş(6sn), 300 Odun(174sn), 500 Altın(10sn) -> (190sn)
+  - **Koçbaşı**: 200 Odun(43.2sn) -> (43.2sn)
+  - **Katapult**: 350 Odun(75.6sn), 280 Altın(5.6sn) -> (81.2sn)
+  - **Mancınık**: 400 Odun(86.4sn), 300 Altın(6sn) -> (92.4sn)
+  - **Top**: 300 Odun(64.8sn), 300 Taş(6sn), 500 Altın(10sn) -> (80.8sn)

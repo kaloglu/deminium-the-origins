@@ -73,7 +73,7 @@ Köylülerin topladıkları kaynakları depolara ulaştırırken kullandıkları
 Köylü eğitim süresi, sahip olduğu kaynak maliyetine dayanarak güncellenmiş katsayılarla şu şekilde hesaplanır:
 - **Kaynak Başı Süre Katsayıları**:
   - 1 birim Yemek (Et) = **0.04 saniye** ekler.
-  - 1 birim Odun = **0.58 saniye** ekler.
+  - 1 birim Odun = **0.216 saniye** ekler (örn. 10 odun = 2.16 sn, 50 odun = 10.8 sn).
   - 1 birim Altın / Taş = **0.02 saniye** ekler.
 - **Birim Maliyeti ve Hedef Eğitim Süresi**:
   - **Köylü**: 50 Et(2sn) -> (2sn)

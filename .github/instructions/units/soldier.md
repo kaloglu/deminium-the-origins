@@ -16,8 +16,8 @@ Askeri birimler, oyuncunun topraklarını korumak, rakip üslere saldırmak ve h
 Askeri birimlerin eğitim süresi, güncellenmiş kaynak maliyeti ve süre katsayılarına göre aşağıdaki gibi hesaplanır:
 - **Kaynak Başı Süre Katsayıları**:
   - 1 birim Yemek (Et) = **0.04 saniye** ekler.
-  - 1 birim Odun = **0.58 saniye** ekler.
+  - 1 birim Odun = **0.216 saniye** ekler (örn. 10 odun = 2.16 sn, 50 odun = 10.8 sn).
   - 1 birim Altın / Taş = **0.02 saniye** ekler.
 - **Birim Maliyetleri ve Hedef Eğitim Süreleri**:
-  - **Sopalı**: 30 Et(1.2sn), 10 Odun(5.8sn) -> (7sn)
-  - **Mızraklı**: 50 Et(2sn), 30 Odun(17.4sn) -> (19.4sn)
+  - **Sopalı**: 30 Et(1.2sn), 10 Odun(2.16sn) -> (3.36sn)
+  - **Mızraklı**: 50 Et(2sn), 30 Odun(6.48sn) -> (8.48sn)

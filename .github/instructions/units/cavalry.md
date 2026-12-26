@@ -22,9 +22,9 @@ Süvari birimleri (`CavalryUnit`), yüksek hareket hızı, geniş görüş alan�
 Süvari birimlerinin eğitim süresi, güncellenmiş kaynak maliyeti ve süre katsayılarına göre hesaplanır:
 - **Kaynak Başı Süre Katsayıları**:
   - 1 birim Yemek (Et) = **0.04 saniye** ekler.
-  - 1 birim Odun = **0.58 saniye** ekler.
+  - 1 birim Odun = **0.216 saniye** ekler (örn. 10 odun = 2.16 sn, 50 odun = 10.8 sn).
   - 1 birim Altın / Taş = **0.02 saniye** ekler.
 - **Birim Maliyetleri ve Hedef Eğitim Süreleri**:
   - **Gözcü**: 65 Et(2.6sn) -> (2.6sn)
-  - **Hafif Atlı**: 70 Et(2.8sn), 30 Odun(17.4sn) -> (20.2sn)
-  - **Ağır Atlı**: 100 Et(4sn), 40 Odun(23.2sn), 20 Altın(0.4sn) -> (27.6sn)
+  - **Hafif Atlı**: 70 Et(2.8sn), 30 Odun(6.48sn) -> (9.28sn)
+  - **Ağır Atlı**: 100 Et(4sn), 40 Odun(8.64sn), 20 Altın(0.4sn) -> (13.04sn)
