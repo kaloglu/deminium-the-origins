@@ -18,5 +18,6 @@ Askeri birimlerin eğitim süresi, sahip oldukları kaynak maliyetlerine göre a
   - 1 birim Yemek (Et) = **0.022 saniye** ekler.
   - 1 birim Odun = **0.033 saniye** ekler.
   - 1 birim Altın / Taş = **0.02 saniye** ekler.
-- **Örnek**:
-  - Sopalı Asker (50 Yemek + 10 Odun) = $(50 \times 0.022) + (10 \times 0.033) = 1.1 + 0.33 = \mathbf{1.43 \text{ saniye}}$.
+- **Birim Maliyetleri ve Eğitim Süreleri**:
+  - **Sopalı**: 30 Et, 10 Odun $\rightarrow$ $(30 \times 0.022) + (10 \times 0.033) = 0.66 + 0.33 = \mathbf{0.99 \text{ saniye}}$.
+  - **Mızraklı**: 50 Et, 30 Odun $\rightarrow$ $(50 \times 0.022) + (30 \times 0.033) = 1.1 + 0.99 = \mathbf{2.09 \text{ saniye}}$.

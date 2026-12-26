@@ -75,5 +75,5 @@ Köylü eğitim süresi, sahip olduğu kaynak maliyetine dayanarak şu formülle
   - 1 birim Yemek (Et) = **0.022 saniye** ekler.
   - 1 birim Odun = **0.033 saniye** ekler.
   - 1 birim Altın / Taş = **0.02 saniye** ekler.
-- **Örnek**:
-  - Köylü (50 Yemek) = $50 \times 0.022 = \mathbf{1.1 \text{ saniye}}$.
+- **Birim Maliyeti ve Eğitim Süresi**:
+  - **Köylü**: 50 Et $\rightarrow$ $50 \times 0.022 = \mathbf{1.1 \text{ saniye}}$.
