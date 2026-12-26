@@ -18,6 +18,12 @@ Projede ekonomik ve askeri verimlilik hesaplamalarında kullanılan iki temel bi
 
 ---
 
+## 🏗️ Kaynak Yapılarında Ortak Geliştirme ve Kapasite Mimarisi
+
+Oduncu Kampı, Maden (Maden Ocağı) ve Çiftlik gibi tüm kaynak yapılarında, oyun genelindeki dengeyi ve sezgisel oynanış deneyimini korumak amacıyla **birleşik ve tutarlı bir geliştirme ile kapasite mantığı** benimsenmiştir. Her bir binanın kendi özgün kaynak türüne (odun, taş/altın, gıda) hizmet eden rakamsal katsayıları ve çarpanları (toplama hızları, taşıma kapasiteleri veya üretim ömürleri) farklılık gösterse de, **temel mimari, kademeli araştırma akışı ve bileşik yükseltme prensipleri** tüm kaynak yapılarında aynı kalmaktadır.
+
+---
+
 ## 🎒 Taşıma Kapasitesi (Küfe / Sırt Çantası / El Arabası) ve Çiftlik Geliştirmeleri
 
 Köylülerin kaynak taşıma kapasiteleri ve depolama verimlilikleri iki temel mekanizma üzerinden yönetilir ve geliştirilir:
