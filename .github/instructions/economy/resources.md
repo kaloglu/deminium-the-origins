@@ -19,5 +19,5 @@ Birimlerin eğitim ve üretim süresi, harcanan kaynak miktarlarına ve güncell
   - 1 birim Odun = **0.58 saniye** ekler.
   - 1 birim Altın / Taş = **0.02 saniye** ekler.
 - **Örnekler**:
-  - Köylü (50 Et) = $50 \times 0.04 = \mathbf{2 \text{ saniye}}$.
-  - Sopalı Asker (30 Et, 10 Odun) = $(30 \times 0.04) + (10 \times 0.58) = 1.2 + 5.8 = \mathbf{7 \text{ saniye}}$.
+  - **Köylü**: 50 Et(2sn) -> (2sn)
+  - **Sopalı**: 30 Et(1.2sn), 10 Odun(5.8sn) -> (7sn)

@@ -26,7 +26,7 @@
   - 1 birim Odun = **0.58 saniye** ekler.
   - 1 birim Altın / Taş = **0.02 saniye** ekler.
 - **Örnek**:
-  - Köylü (50 Et) = $50 \times 0.04 = \mathbf{2 \text{ saniye}}$.
+  - **Köylü**: 50 Et(2sn) -> (2sn)
 
 ## 🗺️ Harita Kaplaması
 - **Footprint:** `4x4` tile.

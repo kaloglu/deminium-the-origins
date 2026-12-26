@@ -20,7 +20,7 @@ Barakada üretilen askeri birimlerin eğitim süresi, güncellenmiş kaynak mali
   - 1 birim Odun = **0.58 saniye** ekler.
   - 1 birim Altın / Taş = **0.02 saniye** ekler.
 - **Örnek**:
-  - Sopalı Asker (30 Et, 10 Odun) = $(30 \times 0.04) + (10 \times 0.58) = 1.2 + 5.8 = \mathbf{7 \text{ saniye}}$.
+  - **Sopalı**: 30 Et(1.2sn), 10 Odun(5.8sn) -> (7sn)
 
 ## 🗺️ Harita Kaplaması
 - **Footprint:** `3x3` tile.

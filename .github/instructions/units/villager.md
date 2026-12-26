@@ -76,4 +76,4 @@ Köylü eğitim süresi, sahip olduğu kaynak maliyetine dayanarak güncellenmi�
   - 1 birim Odun = **0.58 saniye** ekler.
   - 1 birim Altın / Taş = **0.02 saniye** ekler.
 - **Birim Maliyeti ve Hedef Eğitim Süresi**:
-  - **Köylü**: 50 Et (2 sn) $\rightarrow$ $50 \times 0.04 = \mathbf{2 \text{ saniye}}$.
+  - **Köylü**: 50 Et(2sn) -> (2sn)
