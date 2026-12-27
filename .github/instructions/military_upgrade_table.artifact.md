@@ -1,6 +1,20 @@
 # Dominium - Askeri Birimler Kademeli Üretim ve Terfi Süreleri Tablosu
 
-Bu belge, **Dominium - The Origins** projesindeki tüm askeri birimlerin (piyade, okçu, süvari, kuşatma ve ağır araç sınıfları) kaynak maliyetlerine dayalı temel eğitim sürelerini ve net bileşik çarpan formülüne ($Süre = KaynakGereksinimi \times BirimSüresi \times L1 \times L2 \times L3$) göre terfi/geliştirme seviyelerine ($L0, L1, L2, L3$) göre güncellenmiş üretim sürelerini gösteren resmi referans tablosudur.
+Bu belge, **Dominium - The Origins** projesindeki tüm askeri birimlerin (piyade, okçu, süvari, kuşatma ve ağır araç sınıfları) kaynak maliyetlerine dayalı temel eğitim sürelerini ve net bileşik çarpan formülüne ($Süre = KaynakGereksinimi \times BirimSüresi \times L_1 \times L_2 \times L_3$) göre terfi/geliştirme seviyelerine ($L_0, L_1, L_2, L_3$) göre güncellenmiş üretim sürelerini gösteren resmi referans tablosudur.
+
+---
+
+## 🌐 Kaskad Çarpan (Cascading Multiplier) Mimarisi ve Evrensel Formül
+
+Tüm askeri birimlerin eğitim ve üretim süreleri hesaplanmasında, kademeli terfi çarpanlarına ek olarak evrensel ve modüler **Kaskad Çarpan (Cascading Multiplier) Mimarisi** entegre edilmiştir. Bu yapı; Irk, Asker Sınıfı ve Global Araştırma çarpanlarını dinamik olarak harmanlar.
+
+### 📐 Evrensel Kaskad Formülü
+$$\text{Süre} = \sum (\text{KaynakGereksinimi} \times \text{BirimEritmeSüresi} \times L_1 \times L_2 \times L_3 \times \text{IrkÇarpanı} \times \text{SınıfÇarpanı} \times \text{GlobalAraştırmaÇarpanı})$$
+
+### 💡 Çarpan Kuralları ve Varsayılan Değerler:
+- **Irk Çarpanı ($\text{IrkÇarpanı}$):** İlgili ırkın birimlerine özel hızlandırma/yavaşlatma katsayısıdır. Uymayan ırk ve birimler için daima **`1.0` (nötr)** kabul edilir.
+- **Asker Sınıfı Çarpanı ($\text{SınıfÇarpanı}$):** Belirli sınıflara (piyade, süvari, okçu, kuşatma vb.) yönelik bina/teknoloji bonusudur. İlgili sınıfa ait olmayan birimlerde daima **`1.0` (nötr)** değerini alır.
+- **Global Araştırma Çarpanı ($\text{GlobalAraştırmaÇarpanı}$):** Genel çağ veya akademi araştırmalarının etkisidir. Eşleşme yoksa **`1.0` (nötr)** olarak uygulanır.
 
 ---
 
@@ -129,4 +143,4 @@ Seviyelere göre çarpan kümülatif katlanma oranları ($n \in \{0, 1, 2, 3\}$)
 ---
 
 ## 🎯 Sonuç ve Entegrasyon
-Bu güncellenmiş tablo, net bileşik çarpan formülüne (Et için 0.91, Odun için 0.97, Altın/Taş için 0.99) göre askeri birimlerin üretim hızı optimizasyonlarını tam matematiksel tutarlılıkla ve Türkçe açıklamalarla yansıtmaktadır.
+Bu güncellenmiş tablo, net bileşik çarpan formülüne ve Kaskad Çarpan Mimarisine göre askeri birimlerin üretim hızı optimizasyonlarını tam matematiksel tutarlılıkla ve Türkçe açıklamalarla yansıtmaktadır.

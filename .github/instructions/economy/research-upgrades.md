@@ -18,6 +18,20 @@ Projede ekonomik ve askeri verimlilik hesaplamalarında kullanılan iki temel bi
 
 ---
 
+## 🌐 Kaskad Çarpan (Cascading Multiplier) Mimarisi
+
+Ekonomik ve askeri üretim/eğitim süreleri hesaplanırken, temel kademe yükseltmelerine ek olarak evrensel ve modüler **Kaskad Çarpan (Cascading Multiplier) Mimarisi** uygulanır. Bu mimari; **Irk**, **Asker Sınıfı** ve **Global Araştırma** çarpanlarını bir araya getirerek esnek ve dengeli bir simülasyon altyapısı sunar.
+
+### 📐 Kaskad Çarpan Formülü
+$$\text{Süre} = \sum (\text{KaynakGereksinimi} \times \text{BirimEritmeSüresi} \times L_1 \times L_2 \times L_3 \times \text{IrkÇarpanı} \times \text{SınıfÇarpanı} \times \text{GlobalAraştırmaÇarpanı})$$
+
+### 🔑 Çarpanların Parametreleri ve Kuralları:
+1. **Irk Çarpanı ($\text{IrkÇarpanı}$):** Belirli bir ırkın (örneğin Viking, Roma, Çin vb.) kendine özgü bonus veya dezavantajlarını yansıtır. İlgili ırka ait olmayan birimlerde daima **`1.0` (nötr)** değerini alır.
+2. **Asker Sınıfı Çarpanı ($\text{SınıfÇarpanı}$):** Piyade, Süvari, Menzilli veya Kuşatma gibi belirli askeri sınıflara özel tesis veya teknoloji bonuslarını ifade eder. İlgili sınıfa girmeyen birimlerde **`1.0` (nötr)** olarak kabul edilir.
+3. **Global Araştırma Çarpanı ($\text{GlobalAraştırmaÇarpanı}$):** Tüm imparatorluğu etkileyen genel teknolojik gelişmeleri ve çağ atlama bonuslarını kapsar. Aktif bir global araştırma yoksa **`1.0` (nötr)** değerindedir.
+
+---
+
 ## 🏗️ Kaynak Yapılarında Ortak Geliştirme ve Kapasite Mimarisi
 
 Oduncu Kampı, Maden (Maden Ocağı) ve Çiftlik gibi tüm kaynak yapılarında, oyun genelindeki dengeyi ve sezgisel oynanış deneyimini korumak amacıyla **birleşik ve tutarlı bir geliştirme ile kapasite mantığı** benimsenmiştir. Her bir binanın kendi özgün kaynak türüne (odun, taş/altın, gıda) hizmet eden rakamsal katsayıları ve çarpanları (toplama hızları, taşıma kapasiteleri veya üretim ömürleri) farklılık gösterse de, **temel mimari, kademeli araştırma akışı ve bileşik yükseltme prensipleri** tüm kaynak yapılarında aynı kalmaktadır.
